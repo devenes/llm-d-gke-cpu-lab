@@ -1,0 +1,105 @@
+{
+  "test_id": "T10",
+  "test_name": "Monitoring and Telemetry Correctness (Live Scrape & Cloud Monitoring TimeSeries)",
+  "timestamp": "2026-10-22T22:34:57Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "live_epp_and_vllm_prometheus_endpoints_healthy",
+      "passed": true
+    },
+    {
+      "criterion": "counter_deltas_match_probe_requests",
+      "passed": true
+    },
+    {
+      "criterion": "cloud_monitoring_ingests_epp_and_vllm_series",
+      "passed": true
+    }
+  ],
+  "live_counter_delta_verification": {
+    "probe_requests_sent": 2,
+    "epp_request_total_delta": 2.0,
+    "vllm_request_success_total_delta": 2.0
+  },
+  "cloud_monitoring_time_series_verification": {
+    "kubernetes.io/container/cpu/core_usage_time": {
+      "series_count": 92,
+      "attributed_pods_sample": [
+        "collector-8492k",
+        "collector-xc5zr",
+        "event-exporter-gke-f8df58759-5lg5v",
+        "experimental-small-vllm-decode-5f848d95f7-87nlp",
+        "experimental-small-vllm-decode-648ffb78d4-bgrtc"
+      ]
+    },
+    "kubernetes.io/container/memory/used_bytes": {
+      "series_count": 184,
+      "attributed_pods_sample": [
+        "collector-8492k",
+        "collector-xc5zr",
+        "event-exporter-gke-f8df58759-5lg5v",
+        "experimental-small-vllm-decode-5f848d95f7-87nlp",
+        "experimental-small-vllm-decode-648ffb78d4-bgrtc"
+      ]
+    },
+    "kubernetes.io/container/restart_count": {
+      "series_count": 96,
+      "attributed_pods_sample": [
+        "collector-8492k",
+        "collector-xc5zr",
+        "event-exporter-gke-f8df58759-5lg5v",
+        "experimental-small-vllm-decode-5f848d95f7-87nlp",
+        "experimental-small-vllm-decode-5f848d95f7-gdkfl"
+      ]
+    },
+    "prometheus.googleapis.com/llm_d_epp_ready_endpoints/gauge": {
+      "series_count": 14,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/llm_d_epp_kv_cache_events_active_subscribers/gauge": {
+      "series_count": 3,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/llm_d_epp_request_total/counter": {
+      "series_count": 13,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/vllm:time_to_first_token_seconds/histogram": {
+      "series_count": 13,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/vllm:generation_tokens_total/counter": {
+      "series_count": 13,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/vllm:prefix_cache_queries_total/counter": {
+      "series_count": 13,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/vllm:prefix_cache_hits_total/counter": {
+      "series_count": 13,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/vllm:num_requests_running/gauge": {
+      "series_count": 13,
+      "attributed_pods_sample": []
+    },
+    "prometheus.googleapis.com/llm_d_epp_flow_control_queue_size/gauge": {
+      "series_count": 4,
+      "attributed_pods_sample": []
+    }
+  },
+  "podmonitoring_audit_finding": {
+    "active_podmonitoring_names": [
+      "gke-ac-5fc7d6c55e435c9003a323e6629635e266383d4a2dd6ea79d8dd99bfd1cf114a",
+      "llm-d-router",
+      "vllm-cpu-modelserver"
+    ],
+    "note": "GKE auto_monitoring_config (scope=ALL) automatically generated PodMonitoring gke-ac-5fc7d6c55e435c9003a323e6629635e266383d4a2dd6ea79d8dd99bfd1cf114a for port 8000 alongside explicit vllm-cpu-modelserver PodMonitoring. Both report ConfigurationCreateSuccess=True and populate prometheus.googleapis.com/vllm:* time series."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "currentMasterVersion": "1.36.4-gke.1495002",
+  "currentNodeCount": 2,
+  "location": "us-west4-a",
+  "monitoringConfig": {
+    "advancedDatapathObservabilityConfig": {},
+    "componentConfig": {
+      "enableComponents": [
+        "SYSTEM_COMPONENTS"
+      ]
+    },
+    "managedPrometheusConfig": {
+      "autoMonitoringConfig": {
+        "scope": "ALL"
+      },
+      "enabled": true
+    }
+  },
+  "name": "llm-d-cpu-lab",
+  "nodePools": [
+    {
+      "config": {
+        "diskSizeGb": 100,
+        "diskType": "pd-balanced",
+        "machineType": "c3-standard-22"
+      },
+      "initialNodeCount": 1,
+      "name": "cpu-inference-pool",
+      "status": "RUNNING"
+    },
+    {
+      "config": {
+        "diskSizeGb": 50,
+        "diskType": "pd-balanced",
+        "machineType": "e2-standard-4"
+      },
+      "initialNodeCount": 1,
+      "name": "system-pool",
+      "status": "RUNNING"
+    }
+  ],
+  "status": "RUNNING"
+}

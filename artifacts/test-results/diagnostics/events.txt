@@ -1,0 +1,175 @@
+LAST SEEN   TYPE      REASON              OBJECT                                                 MESSAGE
+55m         Normal    SuccessfulCreate    replicaset/llm-d-router-epp-57f9c5dd48                 Created pod: llm-d-router-epp-57f9c5dd48-9zmcm
+55m         Normal    Scheduled           pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Successfully assigned llm-d-cpu-lab/llm-d-router-epp-57f9c5dd48-9zmcm to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+55m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled up replica set llm-d-router-epp-57f9c5dd48 from 0 to 1
+55m         Normal    Pulling             pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Pulling image "docker.io/envoyproxy/envoy:distroless-v1.33.2"
+55m         Normal    Pulled              pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Successfully pulled image "docker.io/envoyproxy/envoy:distroless-v1.33.2" in 6.135s (6.135s including waiting). Image size: 33507096 bytes.
+55m         Normal    Created             pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Container created
+55m         Normal    Started             pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Container started
+52m         Normal    Pulling             pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Pulling image "ghcr.io/llm-d/ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0"
+52m         Warning   Failed              pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Failed to pull image "ghcr.io/llm-d/ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0": failed to pull and unpack image "ghcr.io/llm-d/ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0": failed to resolve reference "ghcr.io/llm-d/ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://ghcr.io/token?scope=repository%3Allm-d%2Fghcr.io%2Fllm-d%2Fllm-d-router-endpoint-picker%3Apull&service=ghcr.io: 403 Forbidden
+52m         Warning   Failed              pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Error: ErrImagePull
+50m         Normal    BackOff             pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Back-off pulling image "ghcr.io/llm-d/ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0"
+50m         Warning   Failed              pod/llm-d-router-epp-57f9c5dd48-9zmcm                  Error: ImagePullBackOff
+48m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled down replica set llm-d-router-epp-57f9c5dd48 from 1 to 0
+48m         Normal    SuccessfulDelete    replicaset/llm-d-router-epp-57f9c5dd48                 Deleted pod: llm-d-router-epp-57f9c5dd48-9zmcm
+48m         Normal    Started             pod/llm-d-router-epp-d954c8d4b-scwtx                   Container started
+48m         Normal    Created             pod/llm-d-router-epp-d954c8d4b-scwtx                   Container created
+48m         Normal    Pulled              pod/llm-d-router-epp-d954c8d4b-scwtx                   Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+48m         Normal    Scheduled           pod/llm-d-router-epp-d954c8d4b-scwtx                   Successfully assigned llm-d-cpu-lab/llm-d-router-epp-d954c8d4b-scwtx to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+48m         Normal    Pulling             pod/llm-d-router-epp-d954c8d4b-scwtx                   Pulling image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0"
+48m         Normal    SuccessfulCreate    replicaset/llm-d-router-epp-d954c8d4b                  Created pod: llm-d-router-epp-d954c8d4b-scwtx
+48m         Normal    Pulled              pod/llm-d-router-epp-d954c8d4b-scwtx                   Successfully pulled image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" in 2.336s (2.336s including waiting). Image size: 24452859 bytes.
+48m         Normal    Created             pod/llm-d-router-epp-d954c8d4b-scwtx                   Container created
+48m         Normal    Started             pod/llm-d-router-epp-d954c8d4b-scwtx                   Container started
+48m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-scwtx                   Readiness probe failed: timeout: failed to connect service "10.20.1.15:9003" within 1s: context deadline exceeded
+48m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-s5rbv to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+48m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled up replica set experimental-small-vllm-decode-7fb8546b89 from 0 to 2
+48m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-plr42    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-plr42 to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+48m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-s5rbv
+48m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-plr42
+48m         Normal    SuccessfulDelete    replicaset/experimental-small-vllm-decode-7fb8546b89   Deleted pod: experimental-small-vllm-decode-7fb8546b89-plr42
+48m         Normal    Pulling             pod/experimental-small-vllm-decode-7fb8546b89-plr42    Pulling image "docker.io/vllm/vllm-openai-cpu:v0.31.0"
+48m         Normal    Pulling             pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Pulling image "docker.io/vllm/vllm-openai-cpu:v0.31.0"
+47m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Container created
+47m         Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-plr42    Stopping container modelserver
+47m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-plr42    Container created
+47m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Container started
+47m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-plr42    Successfully pulled image "docker.io/vllm/vllm-openai-cpu:v0.31.0" in 33.264s (33.264s including waiting). Image size: 1568564985 bytes.
+47m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Successfully pulled image "docker.io/vllm/vllm-openai-cpu:v0.31.0" in 33.205s (33.205s including waiting). Image size: 1568564985 bytes.
+47m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-plr42    Container started
+45m         Warning   Unhealthy           pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Startup probe failed: Get "http://10.20.1.17:8000/v1/models": dial tcp 10.20.1.17:8000: connect: connection refused
+40m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-v2kg2
+40m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-v2kg2    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-v2kg2 to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+40m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-v2kg2    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+40m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-v2kg2    Container created
+40m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-v2kg2    Container started
+38m         Warning   Unhealthy           pod/experimental-small-vllm-decode-7fb8546b89-v2kg2    Startup probe failed: Get "http://10.20.1.18:8000/v1/models": dial tcp 10.20.1.18:8000: connect: connection refused
+35m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-9gz82
+35m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-9gz82    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-9gz82 to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+35m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-9gz82    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+35m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-9gz82    Container created
+35m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-9gz82    Container started
+35m         Normal    SuccessfulDelete    replicaset/experimental-small-vllm-decode-7fb8546b89   Deleted pod: experimental-small-vllm-decode-7fb8546b89-9gz82
+35m         Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-9gz82    Stopping container modelserver
+33m         Normal    Killing             pod/llm-d-router-epp-d954c8d4b-scwtx                   Stopping container epp
+33m         Normal    SuccessfulDelete    replicaset/llm-d-router-epp-d954c8d4b                  Deleted pod: llm-d-router-epp-d954c8d4b-scwtx
+33m         Normal    Killing             pod/llm-d-router-epp-d954c8d4b-scwtx                   Stopping container envoy-proxy
+32m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-scwtx                   Readiness probe failed: Get "http://10.20.1.15:19001/ready": dial tcp 10.20.1.15:19001: connect: connection refused
+32m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-scwtx                   Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+32m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled up replica set llm-d-router-epp-5bf957495 from 0 to 1
+32m         Normal    SuccessfulCreate    replicaset/llm-d-router-epp-5bf957495                  Created pod: llm-d-router-epp-5bf957495-q7zrm
+32m         Normal    Scheduled           pod/llm-d-router-epp-5bf957495-q7zrm                   Successfully assigned llm-d-cpu-lab/llm-d-router-epp-5bf957495-q7zrm to gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+32m         Normal    Pulling             pod/llm-d-router-epp-5bf957495-q7zrm                   Pulling image "docker.io/envoyproxy/envoy:distroless-v1.33.2"
+32m         Normal    Created             pod/llm-d-router-epp-5bf957495-q7zrm                   Container created
+32m         Normal    Pulled              pod/llm-d-router-epp-5bf957495-q7zrm                   Successfully pulled image "docker.io/envoyproxy/envoy:distroless-v1.33.2" in 8.438s (8.438s including waiting). Image size: 33507096 bytes.
+32m         Normal    Pulling             pod/llm-d-router-epp-5bf957495-q7zrm                   Pulling image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0"
+32m         Normal    Started             pod/llm-d-router-epp-5bf957495-q7zrm                   Container started
+32m         Normal    Started             pod/llm-d-router-epp-5bf957495-q7zrm                   Container started
+32m         Normal    Created             pod/llm-d-router-epp-5bf957495-q7zrm                   Container created
+32m         Normal    Pulled              pod/llm-d-router-epp-5bf957495-q7zrm                   Successfully pulled image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" in 3.015s (3.015s including waiting). Image size: 24452859 bytes.
+32m         Warning   Unhealthy           pod/llm-d-router-epp-5bf957495-q7zrm                   Readiness probe failed: timeout: failed to connect service "10.20.0.4:9003" within 1s: context deadline exceeded
+30m         Normal    Killing             pod/llm-d-router-epp-5bf957495-q7zrm                   Stopping container envoy-proxy
+30m         Normal    Killing             pod/llm-d-router-epp-5bf957495-q7zrm                   Stopping container epp
+30m         Normal    SuccessfulDelete    replicaset/llm-d-router-epp-5bf957495                  Deleted pod: llm-d-router-epp-5bf957495-q7zrm
+30m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled down replica set llm-d-router-epp-5bf957495 from 1 to 0
+29m         Warning   Unhealthy           pod/llm-d-router-epp-5bf957495-q7zrm                   Readiness probe failed: Get "http://10.20.0.4:19001/ready": dial tcp 10.20.0.4:19001: connect: connection refused
+29m         Warning   Unhealthy           pod/llm-d-router-epp-5bf957495-q7zrm                   Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+29m         Normal    Scheduled           pod/llm-d-router-epp-d954c8d4b-n8drw                   Successfully assigned llm-d-cpu-lab/llm-d-router-epp-d954c8d4b-n8drw to gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+29m         Normal    SuccessfulCreate    replicaset/llm-d-router-epp-d954c8d4b                  Created pod: llm-d-router-epp-d954c8d4b-n8drw
+29m         Normal    Started             pod/llm-d-router-epp-d954c8d4b-n8drw                   Container started
+29m         Normal    Pulled              pod/llm-d-router-epp-d954c8d4b-n8drw                   Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+29m         Normal    Created             pod/llm-d-router-epp-d954c8d4b-n8drw                   Container created
+29m         Normal    Started             pod/llm-d-router-epp-d954c8d4b-n8drw                   Container started
+29m         Normal    Pulled              pod/llm-d-router-epp-d954c8d4b-n8drw                   Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+29m         Normal    Created             pod/llm-d-router-epp-d954c8d4b-n8drw                   Container created
+29m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-n8drw                   Readiness probe failed: timeout: failed to connect service "10.20.0.5:9003" within 1s: context deadline exceeded
+28m         Normal    Killing             pod/llm-d-router-epp-d954c8d4b-n8drw                   Stopping container envoy-proxy
+28m         Normal    SuccessfulDelete    replicaset/llm-d-router-epp-d954c8d4b                  Deleted pod: llm-d-router-epp-d954c8d4b-n8drw
+28m         Normal    Killing             pod/llm-d-router-epp-d954c8d4b-n8drw                   Stopping container epp
+28m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled down replica set llm-d-router-epp-d954c8d4b from 1 to 0
+27m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-n8drw                   Readiness probe failed: Get "http://10.20.0.5:19001/ready": dial tcp 10.20.0.5:19001: connect: connection refused
+27m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-n8drw                   Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+27m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled up replica set llm-d-router-epp-85c4897d9 from 0 to 1
+27m         Normal    Created             pod/llm-d-router-epp-85c4897d9-5lfnc                   Container created
+27m         Normal    Pulled              pod/llm-d-router-epp-85c4897d9-5lfnc                   Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+27m         Normal    SuccessfulCreate    replicaset/llm-d-router-epp-85c4897d9                  Created pod: llm-d-router-epp-85c4897d9-5lfnc
+27m         Normal    Pulled              pod/llm-d-router-epp-85c4897d9-5lfnc                   Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+27m         Normal    Created             pod/llm-d-router-epp-85c4897d9-5lfnc                   Container created
+27m         Normal    Started             pod/llm-d-router-epp-85c4897d9-5lfnc                   Container started
+27m         Normal    Started             pod/llm-d-router-epp-85c4897d9-5lfnc                   Container started
+27m         Normal    Scheduled           pod/llm-d-router-epp-85c4897d9-5lfnc                   Successfully assigned llm-d-cpu-lab/llm-d-router-epp-85c4897d9-5lfnc to gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+27m         Warning   Unhealthy           pod/llm-d-router-epp-85c4897d9-5lfnc                   Readiness probe failed: timeout: failed to connect service "10.20.0.6:9003" within 1s: context deadline exceeded
+26m         Normal    Killing             pod/llm-d-router-epp-85c4897d9-5lfnc                   Stopping container epp
+26m         Normal    SuccessfulDelete    replicaset/llm-d-router-epp-85c4897d9                  Deleted pod: llm-d-router-epp-85c4897d9-5lfnc
+26m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled down replica set llm-d-router-epp-85c4897d9 from 1 to 0
+26m         Normal    Killing             pod/llm-d-router-epp-85c4897d9-5lfnc                   Stopping container envoy-proxy
+26m         Warning   Unhealthy           pod/llm-d-router-epp-85c4897d9-5lfnc                   Readiness probe failed: Get "http://10.20.0.6:19001/ready": dial tcp 10.20.0.6:19001: connect: connection refused
+26m         Warning   Unhealthy           pod/llm-d-router-epp-85c4897d9-5lfnc                   Readiness probe failed: service unhealthy (responded with "NOT_SERVING")
+26m         Normal    Scheduled           pod/llm-d-router-epp-d954c8d4b-d92vs                   Successfully assigned llm-d-cpu-lab/llm-d-router-epp-d954c8d4b-d92vs to gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+26m         Normal    SuccessfulCreate    replicaset/llm-d-router-epp-d954c8d4b                  Created pod: llm-d-router-epp-d954c8d4b-d92vs
+26m         Normal    ScalingReplicaSet   deployment/llm-d-router-epp                            Scaled up replica set llm-d-router-epp-d954c8d4b from 0 to 1
+26m         Normal    Started             pod/llm-d-router-epp-d954c8d4b-d92vs                   Container started
+26m         Normal    Created             pod/llm-d-router-epp-d954c8d4b-d92vs                   Container created
+26m         Normal    Pulled              pod/llm-d-router-epp-d954c8d4b-d92vs                   Container image "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0" already present on machine and can be accessed by the pod
+26m         Normal    Started             pod/llm-d-router-epp-d954c8d4b-d92vs                   Container started
+26m         Normal    Created             pod/llm-d-router-epp-d954c8d4b-d92vs                   Container created
+26m         Normal    Pulled              pod/llm-d-router-epp-d954c8d4b-d92vs                   Container image "docker.io/envoyproxy/envoy:distroless-v1.33.2" already present on machine and can be accessed by the pod
+26m         Warning   Unhealthy           pod/llm-d-router-epp-d954c8d4b-d92vs                   Readiness probe failed: timeout: failed to connect service "10.20.0.7:9003" within 1s: context deadline exceeded
+25m         Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-v2kg2    Stopping container modelserver
+25m         Normal    SuccessfulDelete    replicaset/experimental-small-vllm-decode-7fb8546b89   Deleted pod: experimental-small-vllm-decode-7fb8546b89-v2kg2
+25m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-qsgmc
+25m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled up replica set experimental-small-vllm-decode-7fb8546b89 from 1 to 2
+25m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-qsgmc to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+25m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+25m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Container created
+25m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Container started
+23m         Warning   Unhealthy           pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Startup probe failed: Get "http://10.20.1.20:8000/v1/models": dial tcp 10.20.1.20:8000: connect: connection refused
+21m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled up replica set experimental-small-vllm-decode-7fb8546b89 from 2 to 3
+21m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-cnmgp
+21m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-cnmgp    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-cnmgp to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+21m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-cnmgp    Container started
+21m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-cnmgp    Container created
+21m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-cnmgp    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+19m         Warning   Unhealthy           pod/experimental-small-vllm-decode-7fb8546b89-cnmgp    Startup probe failed: Get "http://10.20.1.21:8000/v1/models": dial tcp 10.20.1.21:8000: connect: connection refused
+17m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-7fb8546b89   Created pod: experimental-small-vllm-decode-7fb8546b89-zww5v
+17m         Warning   FailedScheduling    pod/experimental-small-vllm-decode-7fb8546b89-zww5v    0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+17m         Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-cnmgp    Stopping container modelserver
+17m         Normal    NotTriggerScaleUp   pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Pod didn't trigger scale-up:
+16m         Normal    Scheduled           pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-7fb8546b89-zww5v to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+16m         Normal    Started             pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Container started
+16m         Normal    Pulled              pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+16m         Normal    Created             pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Container created
+15m         Warning   Unhealthy           pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Startup probe failed: Get "http://10.20.1.22:8000/v1/models": dial tcp 10.20.1.22:8000: connect: connection refused
+12m         Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-zww5v    Stopping container modelserver
+12m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled down replica set experimental-small-vllm-decode-7fb8546b89 from 3 to 2
+12m         Normal    SuccessfulDelete    replicaset/experimental-small-vllm-decode-7fb8546b89   Deleted pod: experimental-small-vllm-decode-7fb8546b89-zww5v
+12m         Warning   FailedScheduling    pod/experimental-small-vllm-decode-5f848d95f7-87nlp    0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+12m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-5f848d95f7   Created pod: experimental-small-vllm-decode-5f848d95f7-87nlp
+12m         Normal    NotTriggerScaleUp   pod/experimental-small-vllm-decode-5f848d95f7-87nlp    Pod didn't trigger scale-up:
+12m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled up replica set experimental-small-vllm-decode-5f848d95f7 from 0 to 1
+12m         Normal    Scheduled           pod/experimental-small-vllm-decode-5f848d95f7-87nlp    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-5f848d95f7-87nlp to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+12m         Normal    Pulled              pod/experimental-small-vllm-decode-5f848d95f7-87nlp    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+12m         Normal    Created             pod/experimental-small-vllm-decode-5f848d95f7-87nlp    Container created
+12m         Normal    Started             pod/experimental-small-vllm-decode-5f848d95f7-87nlp    Container started
+10m         Warning   Unhealthy           pod/experimental-small-vllm-decode-5f848d95f7-87nlp    Startup probe failed: Get "http://10.20.1.23:8000/v1/models": dial tcp 10.20.1.23:8000: connect: connection refused
+10m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled up replica set experimental-small-vllm-decode-5f848d95f7 from 1 to 2
+10m         Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled down replica set experimental-small-vllm-decode-7fb8546b89 from 2 to 1
+10m         Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Stopping container modelserver
+10m         Warning   FailedScheduling    pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+10m         Normal    NotTriggerScaleUp   pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    Pod didn't trigger scale-up:
+10m         Normal    SuccessfulDelete    replicaset/experimental-small-vllm-decode-7fb8546b89   Deleted pod: experimental-small-vllm-decode-7fb8546b89-qsgmc
+10m         Normal    SuccessfulCreate    replicaset/experimental-small-vllm-decode-5f848d95f7   Created pod: experimental-small-vllm-decode-5f848d95f7-vc7ns
+10m         Warning   Unhealthy           pod/experimental-small-vllm-decode-7fb8546b89-qsgmc    Readiness probe failed: Get "http://10.20.1.20:8000/v1/models": dial tcp 10.20.1.20:8000: connect: connection refused
+10m         Normal    Pulled              pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+10m         Normal    Scheduled           pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    Successfully assigned llm-d-cpu-lab/experimental-small-vllm-decode-5f848d95f7-vc7ns to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+10m         Normal    Created             pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    Container created
+10m         Normal    Started             pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    Container started
+8m34s       Warning   Unhealthy           pod/experimental-small-vllm-decode-5f848d95f7-vc7ns    Startup probe failed: Get "http://10.20.1.24:8000/v1/models": dial tcp 10.20.1.24:8000: connect: connection refused
+8m19s       Normal    SuccessfulDelete    replicaset/experimental-small-vllm-decode-7fb8546b89   Deleted pod: experimental-small-vllm-decode-7fb8546b89-s5rbv
+8m19s       Normal    ScalingReplicaSet   deployment/experimental-small-vllm-decode              Scaled down replica set experimental-small-vllm-decode-7fb8546b89 from 1 to 0
+8m19s       Normal    Killing             pod/experimental-small-vllm-decode-7fb8546b89-s5rbv    Stopping container modelserver
+4m21s       Normal    Scheduled           pod/pd-cpu-connector-probe                             Successfully assigned llm-d-cpu-lab/pd-cpu-connector-probe to gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+4m20s       Normal    Pulled              pod/pd-cpu-connector-probe                             Container image "docker.io/vllm/vllm-openai-cpu:v0.31.0" already present on machine and can be accessed by the pod
+4m20s       Normal    Created             pod/pd-cpu-connector-probe                             Container created
+4m20s       Normal    Started             pod/pd-cpu-connector-probe                             Container started

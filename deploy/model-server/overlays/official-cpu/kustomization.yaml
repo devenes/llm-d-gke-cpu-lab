@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+
+namePrefix: official-cpu-vllm-
+
+labels:
+  - pairs:
+      llm-d.ai/guide: optimized-baseline
+      llm-d.ai/model: Llama-3.2-3B-Instruct
+      llm-d.ai/accelerator-variant: cpu
+      llm-d.ai/accelerator-vendor: intel
+      llm-d.ai/profile: official-cpu
+    includeSelectors: true
+    includeTemplates: true
+
+patches:
+  - path: patch-vllm.yaml

@@ -1,0 +1,83 @@
+{
+  "test_id": "T01",
+  "test_name": "CPU Model Serving Smoke Test",
+  "timestamp": "2026-10-22T19:58:55Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "vllm_image": "docker.io/vllm/vllm-openai-cpu:v0.31.0",
+  "status": "PASS",
+  "tested_pod": {
+    "name": "experimental-small-vllm-decode-7fb8546b89-s5rbv",
+    "ip": "10.20.1.17",
+    "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+    "phase": "Running",
+    "ready": true,
+    "restarts": 0,
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "16Gi"
+      },
+      "requests": {
+        "cpu": "6",
+        "memory": "12Gi"
+      }
+    }
+  },
+  "accelerator_resources_present": false,
+  "models_endpoint": {
+    "http_status": 200,
+    "latency_seconds": 0.6161,
+    "served_models": [
+      "Qwen/Qwen2.5-0.5B-Instruct"
+    ]
+  },
+  "non_streaming_chat": {
+    "http_status": 200,
+    "latency_seconds": 1.1445,
+    "usage": {
+      "prompt_tokens": 38,
+      "total_tokens": 58,
+      "completion_tokens": 20,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "response_text": "Kubernetes is an open-source platform for managing and deploying containerized applications in a distributed environment."
+  },
+  "streaming_chat": {
+    "status_code": 200,
+    "success": true,
+    "ttft_seconds": 0.6285,
+    "total_seconds": 1.4076,
+    "itl_mean_seconds": 0.0251,
+    "prompt_tokens": 41,
+    "completion_tokens": 32,
+    "tokens_per_second": 22.73,
+    "decode_tokens_per_second": 39.79,
+    "text_preview": "Sure! Here's the count from 1 to 10 separated by commas:\n\n1, 2, 3, 4, 5, ",
+    "headers": {
+      "date": "Thu, 22 Oct 2026 19:58:51 GMT",
+      "server": "uvicorn",
+      "content-type": "text/event-stream; charset=utf-8",
+      "vary": "Origin",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    }
+  },
+  "vllm_metrics_snapshot": {
+    "request_success_total": 4.0,
+    "prefix_cache_queries_total": 158.0,
+    "prefix_cache_hits_total": 0.0,
+    "prompt_tokens_total": 158.0,
+    "generation_tokens_total": 104.0,
+    "num_requests_running": 0.0,
+    "num_requests_waiting": 0.0,
+    "kv_cache_usage_perc": 0.0,
+    "ttft_count": 4.0,
+    "ttft_sum": 97.50000953674316
+  },
+  "kubectl_top_pods": [
+    "experimental-small-vllm-decode-7fb8546b89-s5rbv   72m   8442Mi   ",
+    "llm-d-router-epp-d954c8d4b-scwtx                  13m   37Mi"
+  ]
+}

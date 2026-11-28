@@ -1,0 +1,44 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+hf_token*
+
+# Upstream cache / scratch clones
+.cache/
+.upstream/
+.venv/
+__pycache__/
+*.pyc
+
+# Personal / project-specific cost, quota, and teardown files
+docs/TEARDOWN_REPORT.md
+scripts/request-cpu-quota.sh
+artifacts/teardown-*/
+**/quota-status.json
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

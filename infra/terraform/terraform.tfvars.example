@@ -1,0 +1,7 @@
+project_id                     = "your-gcp-project-id"
+region                         = "us-west4"
+zone                           = "us-west4-a"
+cluster_name                   = "llm-d-cpu-lab"
+namespace                      = "llm-d-cpu-lab"
+deployment_profile             = "experimental-small" # or "official-cpu"
+enable_optional_gateway_subnet = false

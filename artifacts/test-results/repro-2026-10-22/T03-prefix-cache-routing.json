@@ -1,0 +1,150 @@
+{
+  "test_id": "T03",
+  "test_name": "Prefix-Cache-Aware Routing (Audited Cold vs Warm vs Distinct vs Alternating)",
+  "timestamp": "2026-10-22T22:06:38Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "cold_request_succeeded_with_zero_prefix_hits",
+      "passed": true
+    },
+    {
+      "criterion": "warm_requests_routed_to_cached_replica_with_high_hit_rate",
+      "passed": true
+    },
+    {
+      "criterion": "warm_ttft_faster_than_cold_ttft",
+      "passed": true
+    },
+    {
+      "criterion": "alternating_prefixes_achieved_cache_hits",
+      "passed": true
+    }
+  ],
+  "phase_1_cold_prefix_a": {
+    "request": {
+      "status_code": 200,
+      "success": true,
+      "ttft_seconds": 1.3396,
+      "total_seconds": 2.9823,
+      "itl_mean_seconds": 0.1095,
+      "prompt_tokens": 1054,
+      "completion_tokens": 16,
+      "tokens_per_second": 5.36,
+      "decode_tokens_per_second": 9.13,
+      "text_preview": "The main goal is to optimize KV-cache reuse and prevent hot-spotting for v",
+      "ext_proc_routed": true,
+      "headers": {
+        "x-went-into-resp-headers": "true",
+        "vary": "Origin",
+        "date": "Thu, 22 Oct 2026 22:05:45 GMT",
+        "server": "uvicorn",
+        "content-type": "text/event-stream; charset=utf-8",
+        "connection": "close",
+        "transfer-encoding": "chunked"
+      }
+    },
+    "queries_delta": 1054.0,
+    "hits_delta": 0.0,
+    "hit_rate": 0.0,
+    "per_pod": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": {
+        "requests_delta": 0.0,
+        "prefix_cache_queries_delta": 0.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      },
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": {
+        "requests_delta": 1.0,
+        "prefix_cache_queries_delta": 1054.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      }
+    }
+  },
+  "phase_2_warm_prefix_a_8_requests": {
+    "count": 8,
+    "ttft_p50_seconds": 0.7142,
+    "ttft_p95_seconds": 0.7263,
+    "cold_vs_warm_ttft_speedup_ratio": 1.88,
+    "warm_only_queries_delta": 8392.0,
+    "warm_only_hits_delta": 8192.0,
+    "warm_only_hit_rate": 0.9762,
+    "combined_cold_plus_warm_hit_rate": 0.8672,
+    "per_pod_warm_only": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": {
+        "requests_delta": 0.0,
+        "prefix_cache_queries_delta": 0.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      },
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": {
+        "requests_delta": 8.0,
+        "prefix_cache_queries_delta": 8392.0,
+        "prefix_cache_hits_delta": 8192.0,
+        "pod_hit_rate": 0.9762
+      }
+    },
+    "per_pod_combined": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": {
+        "requests_delta": 0.0,
+        "prefix_cache_queries_delta": 0.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      },
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": {
+        "requests_delta": 9.0,
+        "prefix_cache_queries_delta": 9446.0,
+        "prefix_cache_hits_delta": 8192.0,
+        "pod_hit_rate": 0.8672
+      }
+    }
+  },
+  "phase_3_distinct_prefixes_4_requests": {
+    "count": 4,
+    "ttft_p50_seconds": 1.275,
+    "queries_delta": 4850.0,
+    "hits_delta": 0.0,
+    "hit_rate": 0.0,
+    "per_pod": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": {
+        "requests_delta": 2.0,
+        "prefix_cache_queries_delta": 2425.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      },
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": {
+        "requests_delta": 2.0,
+        "prefix_cache_queries_delta": 2425.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      }
+    }
+  },
+  "phase_4_alternating_prefixes_6_requests": {
+    "count": 6,
+    "ttft_p50_seconds": 0.6377,
+    "queries_delta": 6294.0,
+    "hits_delta": 5120.0,
+    "hit_rate": 0.8135,
+    "per_pod": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": {
+        "requests_delta": 0.0,
+        "prefix_cache_queries_delta": 0.0,
+        "prefix_cache_hits_delta": 0.0,
+        "pod_hit_rate": 0.0
+      },
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": {
+        "requests_delta": 6.0,
+        "prefix_cache_queries_delta": 6294.0,
+        "prefix_cache_hits_delta": 5120.0,
+        "pod_hit_rate": 0.8135
+      }
+    }
+  },
+  "epp_predicted_cached_tokens_delta": 15808.0
+}

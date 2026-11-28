@@ -1,0 +1,54 @@
+[
+  {
+    "name": "experimental-small-vllm-decode-5f848d95f7-87nlp",
+    "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+    "phase": "Running",
+    "podIP": "10.20.1.23",
+    "containers": [
+      {
+        "name": "modelserver",
+        "image": "docker.io/vllm/vllm-openai-cpu:v0.31.0",
+        "imageID": "docker.io/vllm/vllm-openai-cpu@sha256:495c84fe30f3572b83a78100a1e8ba423dbb77fc532ecefebe114e6b77327bd9",
+        "ready": true,
+        "restartCount": 0
+      }
+    ]
+  },
+  {
+    "name": "experimental-small-vllm-decode-5f848d95f7-vc7ns",
+    "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+    "phase": "Running",
+    "podIP": "10.20.1.24",
+    "containers": [
+      {
+        "name": "modelserver",
+        "image": "docker.io/vllm/vllm-openai-cpu:v0.31.0",
+        "imageID": "docker.io/vllm/vllm-openai-cpu@sha256:495c84fe30f3572b83a78100a1e8ba423dbb77fc532ecefebe114e6b77327bd9",
+        "ready": true,
+        "restartCount": 0
+      }
+    ]
+  },
+  {
+    "name": "llm-d-router-epp-d954c8d4b-d92vs",
+    "node": "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf",
+    "phase": "Running",
+    "podIP": "10.20.0.7",
+    "containers": [
+      {
+        "name": "envoy-proxy",
+        "image": "docker.io/envoyproxy/envoy:distroless-v1.33.2",
+        "imageID": "docker.io/envoyproxy/envoy@sha256:85500e28ed088ec39ff0adc1be3d358a8ad062926aaa62c36b28bde00919e4e8",
+        "ready": true,
+        "restartCount": 0
+      },
+      {
+        "name": "epp",
+        "image": "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0",
+        "imageID": "ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c",
+        "ready": true,
+        "restartCount": 0
+      }
+    ]
+  }
+]

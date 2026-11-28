@@ -1,0 +1,46 @@
+{
+  "test_id": "T13",
+  "test_name": "Endpoint and Protocol Resilience (Error Paths, Stream Cancellation & Router Restart)",
+  "timestamp": "2026-10-22T21:53:26Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "unknown_model_returns_404",
+      "passed": true
+    },
+    {
+      "criterion": "malformed_json_returns_4xx",
+      "passed": true
+    },
+    {
+      "criterion": "invalid_max_tokens_returns_4xx",
+      "passed": true
+    },
+    {
+      "criterion": "client_stream_cancellation_releases_vllm_slot",
+      "passed": true
+    },
+    {
+      "criterion": "router_restart_rediscovers_endpoints_and_serves_traffic",
+      "passed": true
+    }
+  ],
+  "error_path_checks": {
+    "unknown_model_http_status": 404,
+    "malformed_json_http_status": 400,
+    "invalid_max_tokens_http_status": 400
+  },
+  "client_stream_cancellation": {
+    "chunks_read_before_abort": 3,
+    "vllm_num_requests_running_after_abort": 0.0
+  },
+  "router_restart_recovery": {
+    "epp_ready_endpoints_after_restart": 2.0,
+    "post_restart_inference_success": true,
+    "post_restart_ttft_seconds": 0.6171
+  }
+}

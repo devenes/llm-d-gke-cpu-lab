@@ -1,0 +1,45 @@
+{
+  "test_id": "T12",
+  "test_name": "Overload, Queueing, Capacity Shedding, and Post-Burst Recovery",
+  "timestamp": "2026-10-22T21:51:58Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "overload_burst_queued_and_shed_deterministically",
+      "passed": true
+    },
+    {
+      "criterion": "zero_pod_restarts_during_overload",
+      "passed": true
+    },
+    {
+      "criterion": "post_overload_recovery_100_percent",
+      "passed": true
+    },
+    {
+      "criterion": "in_flight_gauges_drained_to_zero",
+      "passed": true
+    }
+  ],
+  "overload_burst_18_concurrent": {
+    "total_sent": 18,
+    "succeeded_200": 10,
+    "shed_429": 8,
+    "unexpected_errors": 0,
+    "wall_time_seconds": 9.085,
+    "queued_ttft_p50_seconds": 3.5042,
+    "queued_ttft_p95_seconds": 6.3342,
+    "shed_429_latency_p50_seconds": 0.7638
+  },
+  "post_overload_recovery_probes": {
+    "sent": 4,
+    "succeeded": 4,
+    "ttft_p50_seconds": 0.6194
+  },
+  "restarts_before": 0,
+  "restarts_after": 0
+}

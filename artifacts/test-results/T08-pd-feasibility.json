@@ -1,0 +1,133 @@
+{
+  "test_id": "T08",
+  "test_name": "Prefill/Decode (P/D) Disaggregation Feasibility on CPU",
+  "timestamp": "2026-10-22T20:35:12Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "pd_kv_transfer_on_cpu_supported": false,
+  "empirical_container_probe": {
+    "vllm_platform": "<vllm.platforms.cpu.CpuPlatform object at 0x7af703858260>",
+    "platform_device_type": "cpu",
+    "registered_connectors": [
+      "ExampleConnector",
+      "ExampleHiddenStatesConnector",
+      "LMCacheConnectorV1",
+      "LMCacheMPConnector",
+      "NixlConnector",
+      "NixlPullConnector",
+      "NixlPushConnector",
+      "MultiConnector",
+      "HiSparseConnector",
+      "MoRIIOConnector",
+      "OffloadingConnector",
+      "DecodeBenchConnector",
+      "MooncakeConnector",
+      "MooncakeStoreConnector",
+      "FlexKVConnectorV1",
+      "SimpleCPUOffloadConnector",
+      "HF3FSKVConnector"
+    ],
+    "packages": {
+      "nixl": {
+        "installed": false,
+        "error": "No module named 'nixl'"
+      },
+      "ucx": {
+        "installed": false,
+        "error": "No module named 'ucx'"
+      },
+      "mooncake": {
+        "installed": false,
+        "error": "No module named 'mooncake'"
+      },
+      "lmcache": {
+        "installed": false,
+        "error": "No module named 'lmcache'"
+      },
+      "torch": {
+        "installed": true,
+        "version": "2.13.0+cpu"
+      },
+      "zmq": {
+        "installed": true,
+        "version": "27.2.0"
+      }
+    },
+    "connector_import_checks": {
+      "ExampleConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "ExampleHiddenStatesConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "LMCacheConnectorV1": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "LMCacheMPConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "NixlConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "NixlPullConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "NixlPushConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "MultiConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "HiSparseConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "MoRIIOConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "OffloadingConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "DecodeBenchConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "MooncakeConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "MooncakeStoreConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "FlexKVConnectorV1": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "SimpleCPUOffloadConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      },
+      "HF3FSKVConnector": {
+        "loadable": false,
+        "error": "'str' object has no attribute 'kv_connector'"
+      }
+    }
+  },
+  "technical_findings": {
+    "upstream_llmd_v1_support_matrix": "In upstream llm-d v1.0.0 guides/pd-disaggregation/README.md, CPU is explicitly omitted from the P/D Disaggregation supported accelerators matrix (only NVIDIA GPU, AMD GPU, Intel XPU, Google TPU, Rebellions NPU, Biren, MetaX, Iluvatar, and Moore Threads have P/D overlays).",
+    "vllm_cpu_image_connector_dependencies": "In docker.io/vllm/vllm-openai-cpu:v0.31.0, neither nixl, ucx, mooncake, nor lmcache Python packages/libraries are bundled, and vLLM CPUPlatform does not implement heterogeneous P/D KV-buffer registration for NixlConnector.",
+    "control_plane_vs_data_plane": "While the llm-d Router control plane (always-disagg-pd-decider, disagg-profile-handler, prefill-filter, decode-filter) and llm-d-router-disagg-sidecar are hardware-agnostic Go binaries that run on CPU, real P/D disaggregation requires data-plane KV-cache tensor transfer from the prefill worker to the decode worker without recomputation. Without a functional CPU KV-cache transport backend in vLLM CPU, deploying two separate CPU pods would either fail at startup (NixlConnector ImportError/device error) or silently recompute prefill on the decode worker."
+  }
+}

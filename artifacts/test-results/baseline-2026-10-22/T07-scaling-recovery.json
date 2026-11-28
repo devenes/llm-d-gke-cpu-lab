@@ -1,0 +1,58 @@
+{
+  "test_id": "T07",
+  "test_name": "Kubernetes Scaling, Rollout, and Failure Recovery",
+  "timestamp": "2026-10-22T20:34:44Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "steps": [
+    {
+      "step": "1_scale_to_1_replica",
+      "expected_replicas": 1,
+      "ready_pods_count": 1,
+      "epp_ready_endpoints": 1.0,
+      "inference_success": true,
+      "ttft_seconds": 0.6495
+    },
+    {
+      "step": "2_scale_to_2_replicas",
+      "expected_replicas": 2,
+      "ready_pods_count": 2,
+      "epp_ready_endpoints": 2.0,
+      "inference_success": true,
+      "ttft_seconds": 0.7026
+    },
+    {
+      "step": "3_scale_out_to_3_replicas",
+      "expected_replicas": 3,
+      "ready_pods_count": 3,
+      "epp_ready_endpoints": 3.0,
+      "inference_success": true,
+      "ttft_seconds": 0.6186
+    },
+    {
+      "step": "4_pod_deletion_and_recovery",
+      "expected_replicas": 3,
+      "ready_pods_count": 3,
+      "epp_ready_endpoints": 3.0,
+      "inference_success": true,
+      "ttft_seconds": 0.6131
+    },
+    {
+      "step": "5_config_rollout_and_6_restart_recovery",
+      "expected_replicas": 2,
+      "ready_pods_count": 2,
+      "epp_ready_endpoints": 2.0,
+      "inference_success": true,
+      "ttft_seconds": 0.6314
+    },
+    {
+      "step": "7_steady_state_2_replicas",
+      "expected_replicas": 2,
+      "ready_pods_count": 2,
+      "epp_ready_endpoints": 2.0,
+      "inference_success": true,
+      "ttft_seconds": 0.6404
+    }
+  ]
+}

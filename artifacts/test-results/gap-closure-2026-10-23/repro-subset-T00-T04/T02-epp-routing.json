@@ -1,0 +1,109 @@
+{
+  "test_id": "T02",
+  "test_name": "Two Replicas and EPP Routing (Audited with Per-Pod Failover Proof)",
+  "timestamp": "2026-10-22T22:43:37Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "two_ready_replicas_discovered",
+      "passed": true
+    },
+    {
+      "criterion": "all_router_requests_succeeded_via_ext_proc",
+      "passed": true
+    },
+    {
+      "criterion": "both_replicas_received_traffic",
+      "passed": true
+    },
+    {
+      "criterion": "removed_endpoint_received_zero_failover_requests",
+      "passed": true
+    },
+    {
+      "criterion": "endpoint_restored_cleanly",
+      "passed": true
+    }
+  ],
+  "ready_replicas": 2,
+  "pods": [
+    {
+      "name": "experimental-small-vllm-decode-648ffb78d4-flh2j",
+      "ip": "10.20.1.31",
+      "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "image_id": "docker.io/vllm/vllm-openai-cpu@sha256:495c84fe30f3572b83a78100a1e8ba423dbb77fc532ecefebe114e6b77327bd9",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "6",
+          "memory": "12Gi"
+        }
+      }
+    },
+    {
+      "name": "experimental-small-vllm-decode-648ffb78d4-mjlnt",
+      "ip": "10.20.1.30",
+      "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "image_id": "docker.io/vllm/vllm-openai-cpu@sha256:495c84fe30f3572b83a78100a1e8ba423dbb77fc532ecefebe114e6b77327bd9",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "6",
+          "memory": "12Gi"
+        }
+      }
+    }
+  ],
+  "router_workload_10_requests": {
+    "count": 10,
+    "success_count": 10,
+    "ext_proc_header_confirmed_count": 10,
+    "ttft_p50_seconds": 0.6853,
+    "ttft_p95_seconds": 0.8414,
+    "e2e_p50_seconds": 1.4025,
+    "per_pod_request_delta": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": 5.0,
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": 5.0
+    }
+  },
+  "basic_k8s_service_comparison_10_requests": {
+    "service_name": "experimental-small-vllm-vllm-basic-service",
+    "count": 10,
+    "success_count": 10,
+    "ttft_p50_seconds": 0.5997,
+    "ttft_p95_seconds": 0.6239,
+    "e2e_p50_seconds": 1.1019,
+    "per_pod_request_delta": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": 0.0,
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": 10.0
+    }
+  },
+  "endpoint_removal_failover_test": {
+    "removed_pod": "experimental-small-vllm-decode-648ffb78d4-flh2j",
+    "active_pod": "experimental-small-vllm-decode-648ffb78d4-mjlnt",
+    "ready_endpoints_during_removal": 1.0,
+    "failover_requests_sent": 4,
+    "failover_requests_succeeded": 4,
+    "per_pod_failover_request_delta": {
+      "experimental-small-vllm-decode-648ffb78d4-flh2j": 0.0,
+      "experimental-small-vllm-decode-648ffb78d4-mjlnt": 4.0
+    },
+    "ready_endpoints_after_restore": 2.0
+  }
+}

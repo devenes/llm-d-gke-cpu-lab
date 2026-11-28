@@ -1,0 +1,2 @@
+NAME        	NAMESPACE    	REVISION	UPDATED                             	STATUS  	CHART                         	APP VERSION
+llm-d-router	llm-d-cpu-lab	42      	2026-10-23 01:10:08.054522 +0300 +03	deployed	llm-d-router-standalone-v1.0.0	v1.0.0     

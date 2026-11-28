@@ -1,0 +1,227 @@
+{
+  "test_id": "T01",
+  "test_name": "CPU Model Serving Smoke Test (Audited Steady-State)",
+  "timestamp": "2026-10-22T22:41:47Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "vllm_image": "docker.io/vllm/vllm-openai-cpu:v0.31.0",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "model_discovery_200",
+      "passed": true
+    },
+    {
+      "criterion": "non_streaming_3_of_3",
+      "passed": true
+    },
+    {
+      "criterion": "streaming_5_of_5",
+      "passed": true
+    },
+    {
+      "criterion": "invalid_requests_rejected_cleanly",
+      "passed": true
+    },
+    {
+      "criterion": "zero_accelerators_and_zero_restarts",
+      "passed": true
+    },
+    {
+      "criterion": "prometheus_counter_delta_matches_8_requests",
+      "passed": true
+    }
+  ],
+  "jit_warmup_events": [],
+  "tested_pod": {
+    "name": "experimental-small-vllm-decode-648ffb78d4-flh2j",
+    "ip": "10.20.1.31",
+    "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+    "phase": "Running",
+    "ready": true,
+    "restarts": 0,
+    "image_id": "docker.io/vllm/vllm-openai-cpu@sha256:495c84fe30f3572b83a78100a1e8ba423dbb77fc532ecefebe114e6b77327bd9",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "16Gi"
+      },
+      "requests": {
+        "cpu": "6",
+        "memory": "12Gi"
+      }
+    }
+  },
+  "accelerator_resources_present": false,
+  "models_endpoint": {
+    "http_status": 200,
+    "latency_seconds": 0.6032,
+    "served_models": [
+      "Qwen/Qwen2.5-0.5B-Instruct"
+    ]
+  },
+  "steady_state_non_streaming": {
+    "count": 3,
+    "latency_p50_seconds": 2.7137,
+    "latency_p95_seconds": 3.1423,
+    "runs": [
+      {
+        "http_status": 200,
+        "latency_seconds": 2.7137,
+        "prompt_tokens": 38,
+        "completion_tokens": 20,
+        "response_preview": "Kubernetes is an open-source platform for managing and deploying containerized applications in a dis"
+      },
+      {
+        "http_status": 200,
+        "latency_seconds": 3.1899,
+        "prompt_tokens": 40,
+        "completion_tokens": 24,
+        "response_preview": "Prefix caching is an optimization technique used in large language models (LLMs) to improve their pe"
+      },
+      {
+        "http_status": 200,
+        "latency_seconds": 1.0849,
+        "prompt_tokens": 41,
+        "completion_tokens": 8,
+        "response_preview": "The capital of France is Paris."
+      }
+    ]
+  },
+  "steady_state_streaming": {
+    "count": 5,
+    "ttft_p50_seconds": 0.6241,
+    "ttft_p95_seconds": 0.6261,
+    "e2e_p50_seconds": 1.1979,
+    "e2e_p95_seconds": 1.7982,
+    "decode_tokens_per_second_mean": 33.91,
+    "runs": [
+      {
+        "status_code": 200,
+        "success": true,
+        "ttft_seconds": 0.6236,
+        "total_seconds": 1.1131,
+        "itl_mean_seconds": 0.0263,
+        "prompt_tokens": 38,
+        "completion_tokens": 20,
+        "tokens_per_second": 17.97,
+        "decode_tokens_per_second": 38.82,
+        "text_preview": "Kubernetes is an open-source platform for managing and deploying containerized applications in a distributed environment",
+        "ext_proc_routed": false,
+        "headers": {
+          "date": "Thu, 22 Oct 2026 22:41:36 GMT",
+          "server": "uvicorn",
+          "content-type": "text/event-stream; charset=utf-8",
+          "vary": "Origin",
+          "connection": "close",
+          "transfer-encoding": "chunked"
+        }
+      },
+      {
+        "status_code": 200,
+        "success": true,
+        "ttft_seconds": 0.623,
+        "total_seconds": 1.1979,
+        "itl_mean_seconds": 0.025,
+        "prompt_tokens": 40,
+        "completion_tokens": 24,
+        "tokens_per_second": 20.04,
+        "decode_tokens_per_second": 40.01,
+        "text_preview": "Prefix caching is an optimization technique used in large language models (LLMs) to improve their performance during the",
+        "ext_proc_routed": false,
+        "headers": {
+          "date": "Thu, 22 Oct 2026 22:41:37 GMT",
+          "server": "uvicorn",
+          "content-type": "text/event-stream; charset=utf-8",
+          "vary": "Origin",
+          "connection": "close",
+          "transfer-encoding": "chunked"
+        }
+      },
+      {
+        "status_code": 200,
+        "success": true,
+        "ttft_seconds": 0.6259,
+        "total_seconds": 0.8274,
+        "itl_mean_seconds": 0.0277,
+        "prompt_tokens": 41,
+        "completion_tokens": 8,
+        "tokens_per_second": 9.67,
+        "decode_tokens_per_second": 34.76,
+        "text_preview": "The capital of France is Paris.",
+        "ext_proc_routed": false,
+        "headers": {
+          "date": "Thu, 22 Oct 2026 22:41:39 GMT",
+          "server": "uvicorn",
+          "content-type": "text/event-stream; charset=utf-8",
+          "vary": "Origin",
+          "connection": "close",
+          "transfer-encoding": "chunked"
+        }
+      },
+      {
+        "status_code": 200,
+        "success": true,
+        "ttft_seconds": 0.6241,
+        "total_seconds": 1.2216,
+        "itl_mean_seconds": 0.026,
+        "prompt_tokens": 42,
+        "completion_tokens": 24,
+        "tokens_per_second": 19.65,
+        "decode_tokens_per_second": 38.5,
+        "text_preview": "Envoy leverages the power of gRPC to enable efficient and scalable external processing for applications running on Kuber",
+        "ext_proc_routed": false,
+        "headers": {
+          "date": "Thu, 22 Oct 2026 22:41:39 GMT",
+          "server": "uvicorn",
+          "content-type": "text/event-stream; charset=utf-8",
+          "vary": "Origin",
+          "connection": "close",
+          "transfer-encoding": "chunked"
+        }
+      },
+      {
+        "status_code": 200,
+        "success": true,
+        "ttft_seconds": 0.6261,
+        "total_seconds": 1.9424,
+        "itl_mean_seconds": 0.0572,
+        "prompt_tokens": 40,
+        "completion_tokens": 24,
+        "tokens_per_second": 12.36,
+        "decode_tokens_per_second": 17.47,
+        "text_preview": "Sure! Here's the count from 1 to 8 separated by commas:\n\n1, 2, 3,",
+        "ext_proc_routed": false,
+        "headers": {
+          "date": "Thu, 22 Oct 2026 22:41:41 GMT",
+          "server": "uvicorn",
+          "content-type": "text/event-stream; charset=utf-8",
+          "vary": "Origin",
+          "connection": "close",
+          "transfer-encoding": "chunked"
+        }
+      }
+    ]
+  },
+  "error_handling_checks": {
+    "unknown_model_http_status": 404,
+    "unknown_model_clean_error": true,
+    "malformed_json_http_status": 400,
+    "malformed_json_clean_error": true
+  },
+  "vllm_metrics_delta": {
+    "request_success_delta": 8.0,
+    "prompt_tokens_delta": 320.0,
+    "generation_tokens_delta": 152.0,
+    "ttft_count_delta": 8.0,
+    "ttft_sum_delta_seconds": 0.4161
+  },
+  "kubectl_top_pods": [
+    "experimental-small-vllm-decode-648ffb78d4-4m46v   980m   3844Mi   ",
+    "experimental-small-vllm-decode-648ffb78d4-flh2j   83m    8479Mi   ",
+    "experimental-small-vllm-decode-648ffb78d4-mjlnt   86m    8514Mi   ",
+    "llm-d-router-epp-668fdb6d7-fbs5r                  62m    39Mi"
+  ]
+}

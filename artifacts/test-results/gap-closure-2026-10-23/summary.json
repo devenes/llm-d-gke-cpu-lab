@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-10-22T22:48:54Z",
+  "output_dir": "artifacts/test-results/gap-closure-2026-10-23",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "namespace": "llm-d-cpu-lab",
+  "results": [
+    {
+      "test_id": "T00",
+      "test_name": "Infrastructure Preflight & CPU-Only Verification",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:31:19Z",
+      "artifact": "T00-preflight.json"
+    },
+    {
+      "test_id": "T08",
+      "test_name": "Prefill/Decode (P/D) Disaggregation Feasibility on CPU",
+      "status": "NOT_SUPPORTED",
+      "execution_status": "PASS",
+      "capability_status": "NOT_SUPPORTED",
+      "timestamp": "2026-10-22T22:34:05Z",
+      "artifact": "T08-pd-feasibility.json"
+    },
+    {
+      "test_id": "T09",
+      "test_name": "Infrastructure Consistency, Live GCP Ownership & CPU-Only Safety Verification",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:34:31Z",
+      "artifact": "T09-consistency-safety.json"
+    },
+    {
+      "test_id": "T10",
+      "test_name": "Monitoring and Telemetry Correctness (Live Scrape & Cloud Monitoring TimeSeries)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:34:57Z",
+      "artifact": "T10-monitoring-telemetry.json"
+    },
+    {
+      "test_id": "T11",
+      "test_name": "Cache Routing Ablation Study (Basic Service vs Approx vs Precise)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:38:39Z",
+      "artifact": "T11-cache-routing-ablation.json"
+    },
+    {
+      "test_id": "T14",
+      "test_name": "Node Placement, Capacity Math, Rolling Update at maxReplicas=3 & Bounded Live HPA Test",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:40:54Z",
+      "artifact": "T14-placement-capacity-validation.json"
+    },
+    {
+      "test_id": "T15",
+      "test_name": "Core Routing & Preflight Subset Reproducibility Verification (T00\u2013T04)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:48:30Z",
+      "artifact": "T15-reproducibility.json"
+    }
+  ]
+}

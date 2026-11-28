@@ -1,0 +1,273 @@
+{
+  "test_id": "T14",
+  "test_name": "Node Placement, Capacity Math, Rolling Update at maxReplicas=3 & Bounded Live HPA Test",
+  "timestamp": "2026-10-22T22:40:54Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "pod_autoscaling_hpa_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "c3_inference_node_has_capacity_for_3_replicas_max",
+      "passed": true
+    },
+    {
+      "criterion": "rolling_update_at_3_replicas_with_max_surge_1_proven_blocked_by_cpu",
+      "passed": true
+    },
+    {
+      "criterion": "live_hpa_scale_up_2_to_3_observed",
+      "passed": true
+    },
+    {
+      "criterion": "live_hpa_scale_down_3_to_2_observed",
+      "passed": true
+    }
+  ],
+  "per_node_cpu_accounting_at_2_replicas": {
+    "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4": {
+      "instance_type": "c3-standard-22",
+      "role": "cpu-inference",
+      "capacity_cpu_m": 22000,
+      "allocatable_cpu_m": 21875,
+      "requested_cpu_m": 12740,
+      "pods_count": 21,
+      "free_allocatable_cpu_m": 9135,
+      "max_additional_6vcpu_replicas_on_node": 1
+    },
+    "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf": {
+      "instance_type": "e2-standard-4",
+      "role": "system",
+      "capacity_cpu_m": 4000,
+      "allocatable_cpu_m": 3920,
+      "requested_cpu_m": 1423,
+      "pods_count": 11,
+      "free_allocatable_cpu_m": 2497,
+      "max_additional_6vcpu_replicas_on_node": 0
+    }
+  },
+  "rolling_update_at_max_replicas_3_verification": {
+    "scheduling_math": {
+      "c3_standard_22_allocatable_cpu_m": 21875,
+      "non_vllm_daemonset_cpu_requests_m": 740,
+      "vllm_per_replica_cpu_request_m": 6000,
+      "requested_at_2_replicas_m": 12740,
+      "requested_at_3_replicas_m": 18740,
+      "free_allocatable_at_3_replicas_m": 3135,
+      "requested_at_3_replicas_plus_max_surge_1_m": 24740,
+      "max_surge_1_cpu_shortfall_m": 2865,
+      "can_schedule_4th_surge_pod_on_single_c3_standard_22": false
+    },
+    "empirical_rollout_at_3_replicas_result": {
+      "can_progress_on_single_c3_standard_22": false,
+      "pending_surge_pods": [
+        {
+          "pod_name": "experimental-small-vllm-decode-858bbbf864-hcpzm",
+          "phase": "Pending",
+          "reason": "Unschedulable",
+          "message": "0/2 nodes are available: 1 Insufficient cpu, 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling."
+        }
+      ],
+      "rollout_undone_cleanly": true,
+      "engineering_recommendations": [
+        "Option 1 (Preserve Zero-Degradation Availability at 3 Replicas): Enable GKE node autoscaling to 2x c3-standard-22 nodes (inference_max_nodes = 2 in infra/terraform/variables.tf).",
+        "Option 2 (Single-Node Operation without Additional VM Cost): Keep steady-state replicas=2 (where maxSurge=1, maxUnavailable=0 schedules the 3rd surge pod cleanly within 18,740m / 21,875m CPU), OR if operating permanently at replicas=3 on a single node, explicitly configure maxSurge: 0, maxUnavailable: 1 to accept temporary reduction to 2 available replicas (67% capacity) during rollouts."
+      ]
+    }
+  },
+  "hpa_evidence": {
+    "installed_by_default_before_test": false,
+    "manifest": "deploy/model-server/overlays/experimental-small/hpa-optional.yaml",
+    "manifest_validation_only_vs_observed_autoscaling": "Both verified: manifest applied live, observed scale-up 2 -> 3 under CPU load, and observed scale-down 3 -> 2 after cooldown; optional HPA removed afterward to leave steady-state replicas=2.",
+    "initial_hpa_spec": {
+      "behavior": {
+        "scaleDown": {
+          "policies": [
+            {
+              "periodSeconds": 15,
+              "type": "Pods",
+              "value": 1
+            }
+          ],
+          "selectPolicy": "Max",
+          "stabilizationWindowSeconds": 30
+        },
+        "scaleUp": {
+          "policies": [
+            {
+              "periodSeconds": 15,
+              "type": "Pods",
+              "value": 1
+            }
+          ],
+          "selectPolicy": "Max",
+          "stabilizationWindowSeconds": 0
+        }
+      },
+      "maxReplicas": 3,
+      "metrics": [
+        {
+          "resource": {
+            "name": "cpu",
+            "target": {
+              "averageUtilization": 75,
+              "type": "Utilization"
+            }
+          },
+          "type": "Resource"
+        }
+      ],
+      "minReplicas": 2,
+      "scaleTargetRef": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "name": "experimental-small-vllm-decode"
+      }
+    },
+    "scale_up_2_to_3_observation": {
+      "poll_seconds": 50,
+      "current_replicas": 2,
+      "desired_replicas": 3,
+      "observed_cpu_utilization_pct": 94,
+      "target_cpu_utilization_pct": 75,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-22T22:39:50Z",
+          "message": "the HPA controller was able to update the target scale to 3",
+          "reason": "SucceededRescale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2026-10-22T22:39:04Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2026-10-22T22:39:04Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    "scale_down_3_to_2_observation": {
+      "poll_seconds": 20,
+      "current_replicas": 2,
+      "desired_replicas": 2,
+      "observed_cpu_utilization_pct": 9,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-22T22:40:50Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2026-10-22T22:39:04Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2026-10-22T22:40:49Z",
+          "message": "the desired replica count is less than the minimum replica count",
+          "reason": "TooFewReplicas",
+          "status": "True",
+          "type": "ScalingLimited"
+        }
+      ]
+    },
+    "hpa_kubernetes_events": [
+      {
+        "reason": "FailedGetResourceMetric",
+        "message": "No recommendation",
+        "timestamp": "2026-10-22T22:25:54Z"
+      },
+      {
+        "reason": "SuccessfulRescale",
+        "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target",
+        "timestamp": "2026-10-22T22:26:29Z"
+      },
+      {
+        "reason": "HpaProfilePerformance",
+        "message": "The HPA rescaled target based on performance profile",
+        "timestamp": "2026-10-22T22:27:38Z"
+      },
+      {
+        "reason": "SuccessfulRescale",
+        "message": "New size: 2; reason: cpu resource utilization (percentage of request) below target",
+        "timestamp": "2026-10-22T22:27:38Z"
+      },
+      {
+        "reason": "SuccessfulRescale",
+        "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target",
+        "timestamp": "2026-10-22T22:29:20Z"
+      },
+      {
+        "reason": "HpaProfilePerformance",
+        "message": "The HPA rescaled target based on performance profile",
+        "timestamp": "2026-10-22T22:30:26Z"
+      },
+      {
+        "reason": "SuccessfulRescale",
+        "message": "New size: 2; reason: cpu resource utilization (percentage of request) below target",
+        "timestamp": "2026-10-22T22:30:26Z"
+      },
+      {
+        "reason": "SuccessfulRescale",
+        "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target",
+        "timestamp": "2026-10-22T22:39:50Z"
+      },
+      {
+        "reason": "HpaProfilePerformance",
+        "message": "The HPA rescaled target based on performance profile",
+        "timestamp": "2026-10-22T22:40:49Z"
+      },
+      {
+        "reason": "SuccessfulRescale",
+        "message": "New size: 2; reason: cpu resource utilization (percentage of request) below target",
+        "timestamp": "2026-10-22T22:40:49Z"
+      }
+    ]
+  },
+  "startup_warmup_and_jit_audit": {
+    "live_startup_probe": {
+      "failureThreshold": 120,
+      "httpGet": {
+        "path": "/v1/models",
+        "port": "modelserver",
+        "scheme": "HTTP"
+      },
+      "initialDelaySeconds": 15,
+      "periodSeconds": 15,
+      "successThreshold": 1,
+      "timeoutSeconds": 5
+    },
+    "live_readiness_probe": {
+      "failureThreshold": 3,
+      "httpGet": {
+        "path": "/v1/models",
+        "port": "modelserver",
+        "scheme": "HTTP"
+      },
+      "periodSeconds": 5,
+      "successThreshold": 1,
+      "timeoutSeconds": 2
+    },
+    "in_cluster_decode_jit_warmup_implemented": false,
+    "client_harness_warmup_implemented": true,
+    "finding": "vllm-openai-cpu:v0.31.0 returns HTTP 200 on GET /v1/models and GET /health before executing its first dynamic decode graph compilation (~90s Torch/OneDNN JIT delay on the first completion request). Because decode-deployment.yaml currently uses httpGet /v1/models for startupProbe and readinessProbe, a newly started Pod becomes Ready and enters the InferencePool BEFORE decode JIT warmup occurs. In our test suite, benchmark_runner.py:warmup_ready_pods() masks this via an external client-side warmup. Implementing an exec startupProbe that runs a dummy /v1/chat/completions request (max_tokens=2) before marking the Pod Ready is documented as an open production-readiness item."
+  },
+  "kubectl_top_nodes": [
+    "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4   223m   1%    20363Mi   25%   ",
+    "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf          202m   5%    1168Mi    8%"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "cluster_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "llm-d-cpu-lab"
+  },
+  "deployment_profile": {
+    "sensitive": false,
+    "type": "string",
+    "value": "experimental-small"
+  },
+  "inference_node_pool": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "machine_type": "string",
+        "name": "string",
+        "node_count": "number"
+      }
+    ],
+    "value": {
+      "machine_type": "c3-standard-22",
+      "name": "cpu-inference-pool",
+      "node_count": 1
+    }
+  },
+  "kubectl_connection_command": {
+    "sensitive": false,
+    "type": "string",
+    "value": "gcloud container clusters get-credentials llm-d-cpu-lab --zone us-west4-a --project your-gcp-project-id"
+  },
+  "monitoring_dashboard_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "projects/000000000000/dashboards/ee8ae0d9-e55d-4cd1-bafc-24117c7297aa"
+  },
+  "namespace": {
+    "sensitive": false,
+    "type": "string",
+    "value": "llm-d-cpu-lab"
+  },
+  "node_service_account_email": {
+    "sensitive": false,
+    "type": "string",
+    "value": "llm-d-cpu-lab-node-sa@your-gcp-project-id.iam.gserviceaccount.com"
+  },
+  "project_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "your-gcp-project-id"
+  },
+  "region": {
+    "sensitive": false,
+    "type": "string",
+    "value": "us-west4"
+  },
+  "system_node_pool": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "machine_type": "string",
+        "name": "string",
+        "node_count": "number"
+      }
+    ],
+    "value": {
+      "machine_type": "e2-standard-4",
+      "name": "system-pool",
+      "node_count": 1
+    }
+  },
+  "zone": {
+    "sensitive": false,
+    "type": "string",
+    "value": "us-west4-a"
+  }
+}

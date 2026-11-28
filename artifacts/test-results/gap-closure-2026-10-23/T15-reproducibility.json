@@ -1,0 +1,61 @@
+{
+  "test_id": "T15",
+  "test_name": "Core Routing & Preflight Subset Reproducibility Verification (T00\u2013T04)",
+  "timestamp": "2026-10-22T22:48:30Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "reproducibility_scope": "subset_T00_to_T04",
+  "full_suite_reproduced_in_t15": false,
+  "scope_note": "T15 re-executes the non-disruptive core routing & preflight subset (T00-T04) into a clean directory; it does not re-run the full T00-T15 suite and does not claim full-suite reproducibility from a subset run.",
+  "acceptance_criteria": [
+    {
+      "criterion": "clean_directory_subset_repro_run_completed",
+      "passed": true
+    },
+    {
+      "criterion": "all_subset_repro_statuses_match_audit_pass",
+      "passed": true
+    }
+  ],
+  "repro_output_directory": "artifacts/test-results/gap-closure-2026-10-23/repro-subset-T00-T04",
+  "comparisons": [
+    {
+      "test_id": "T00",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/gap-closure-2026-10-23/repro-subset-T00-T04/T00-preflight.json"
+    },
+    {
+      "test_id": "T01",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/gap-closure-2026-10-23/repro-subset-T00-T04/T01-smoke-test.json"
+    },
+    {
+      "test_id": "T02",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/gap-closure-2026-10-23/repro-subset-T00-T04/T02-epp-routing.json"
+    },
+    {
+      "test_id": "T03",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/gap-closure-2026-10-23/repro-subset-T00-T04/T03-prefix-cache-routing.json"
+    },
+    {
+      "test_id": "T04",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/gap-closure-2026-10-23/repro-subset-T00-T04/T04-precise-prefix-cache.json"
+    }
+  ]
+}

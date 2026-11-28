@@ -1,0 +1,98 @@
+{
+  "test_id": "T11",
+  "test_name": "Cache Routing Ablation Study (Basic Service vs Approx vs Precise)",
+  "timestamp": "2026-10-22T22:02:22Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "all_three_arms_completed_12_requests",
+      "passed": true
+    },
+    {
+      "criterion": "llmd_cache_routing_exceeds_basic_round_robin_hit_rate",
+      "passed": true
+    }
+  ],
+  "workload_spec": {
+    "distinct_prefixes": 3,
+    "rounds_per_prefix": 4,
+    "total_requests_per_arm": 12,
+    "theoretical_max_hit_rate_across_4_rounds": 0.75,
+    "note": "With 3 fresh prefixes each repeated 4 times (1 cold + 3 warm) across 2 replicas, cache-unaware L4 round-robin suffers 6 cold misses (3 in Round 0 + 3 on the opposite replica in Round 1 = ~48% hit rate), whereas llm-d Approx and Precise prefix-cache routing incur only 3 cold misses in Round 0 and achieve ~73% overall hit rate (~97% warm-round hit rate)."
+  },
+  "arms": {
+    "basic_k8s_service": {
+      "strategy": "basic_k8s_service",
+      "total_requests": 12,
+      "successful_requests": 12,
+      "wall_time_seconds": 18.335,
+      "overall_prefix_queries_delta": 7932.0,
+      "overall_prefix_hits_delta": 3840.0,
+      "overall_prefix_cache_hit_rate": 0.4841,
+      "all_rounds_ttft_p50_seconds": 0.7713,
+      "warm_rounds_ttft_p50_seconds": 0.6975,
+      "warm_rounds_ttft_p95_seconds": 1.01,
+      "e2e_p50_seconds": 1.1528,
+      "output_token_throughput_tps": 5.4,
+      "per_pod_requests": {
+        "experimental-small-vllm-decode-648ffb78d4-flh2j": 6.0,
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt": 6.0
+      },
+      "kubectl_top_pods": [
+        "experimental-small-vllm-decode-648ffb78d4-flh2j   783m   8463Mi   ",
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt   76m    8469Mi   ",
+        "llm-d-router-epp-668fdb6d7-wz7ts                  61m    38Mi"
+      ]
+    },
+    "llmd_approx_prefix_cache": {
+      "strategy": "llmd_approx_prefix_cache",
+      "total_requests": 12,
+      "successful_requests": 12,
+      "wall_time_seconds": 15.734,
+      "overall_prefix_queries_delta": 7932.0,
+      "overall_prefix_hits_delta": 5760.0,
+      "overall_prefix_cache_hit_rate": 0.7262,
+      "all_rounds_ttft_p50_seconds": 0.6874,
+      "warm_rounds_ttft_p50_seconds": 0.6764,
+      "warm_rounds_ttft_p95_seconds": 0.6947,
+      "e2e_p50_seconds": 1.0871,
+      "output_token_throughput_tps": 8.33,
+      "per_pod_requests": {
+        "experimental-small-vllm-decode-648ffb78d4-flh2j": 8.0,
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt": 4.0
+      },
+      "kubectl_top_pods": [
+        "experimental-small-vllm-decode-648ffb78d4-flh2j   105m   8463Mi   ",
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt   822m   8469Mi   ",
+        "llm-d-router-epp-668fdb6d7-wz7ts                  62m    38Mi"
+      ]
+    },
+    "llmd_precise_prefix_cache": {
+      "strategy": "llmd_precise_prefix_cache",
+      "total_requests": 12,
+      "successful_requests": 12,
+      "wall_time_seconds": 16.453,
+      "overall_prefix_queries_delta": 7944.0,
+      "overall_prefix_hits_delta": 5760.0,
+      "overall_prefix_cache_hit_rate": 0.7251,
+      "all_rounds_ttft_p50_seconds": 0.677,
+      "warm_rounds_ttft_p50_seconds": 0.6758,
+      "warm_rounds_ttft_p95_seconds": 0.6831,
+      "e2e_p50_seconds": 1.0902,
+      "output_token_throughput_tps": 6.69,
+      "per_pod_requests": {
+        "experimental-small-vllm-decode-648ffb78d4-flh2j": 4.0,
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt": 8.0
+      },
+      "kubectl_top_pods": [
+        "experimental-small-vllm-decode-648ffb78d4-flh2j   73m    8462Mi   ",
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt   72m    8469Mi   ",
+        "llm-d-router-epp-59667ffd58-b7pvf                 125m   36Mi"
+      ]
+    }
+  }
+}

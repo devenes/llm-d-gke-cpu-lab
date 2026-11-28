@@ -1,0 +1,38 @@
+apiVersion: llm-d.ai/v1
+kind: InferenceObjective
+metadata:
+  name: premium-traffic
+  namespace: llm-d-cpu-lab
+  labels:
+    llm-d.ai/guide: "optimized-baseline"
+    llm-d.ai/inference-serving: "true"
+spec:
+  priority: 100
+  poolRefs:
+    - name: llm-d-router
+---
+apiVersion: llm-d.ai/v1
+kind: InferenceObjective
+metadata:
+  name: standard-traffic
+  namespace: llm-d-cpu-lab
+  labels:
+    llm-d.ai/guide: "optimized-baseline"
+    llm-d.ai/inference-serving: "true"
+spec:
+  priority: 0
+  poolRefs:
+    - name: llm-d-router
+---
+apiVersion: llm-d.ai/v1
+kind: InferenceObjective
+metadata:
+  name: best-effort-traffic
+  namespace: llm-d-cpu-lab
+  labels:
+    llm-d.ai/guide: "optimized-baseline"
+    llm-d.ai/inference-serving: "true"
+spec:
+  priority: -10
+  poolRefs:
+    - name: llm-d-router

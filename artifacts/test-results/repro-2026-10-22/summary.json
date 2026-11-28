@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-10-22T22:10:04Z",
+  "output_dir": "artifacts/test-results/repro-2026-10-22",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "namespace": "llm-d-cpu-lab",
+  "results": [
+    {
+      "test_id": "T00",
+      "test_name": "Infrastructure Preflight & CPU-Only Verification",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:02:49Z",
+      "artifact": "T00-preflight.json"
+    },
+    {
+      "test_id": "T01",
+      "test_name": "CPU Model Serving Smoke Test (Audited Steady-State)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:03:26Z",
+      "artifact": "T01-smoke-test.json"
+    },
+    {
+      "test_id": "T02",
+      "test_name": "Two Replicas and EPP Routing (Audited with Per-Pod Failover Proof)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:05:13Z",
+      "artifact": "T02-epp-routing.json"
+    },
+    {
+      "test_id": "T03",
+      "test_name": "Prefix-Cache-Aware Routing (Audited Cold vs Warm vs Distinct vs Alternating)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:06:38Z",
+      "artifact": "T03-prefix-cache-routing.json"
+    },
+    {
+      "test_id": "T04",
+      "test_name": "Precise Prefix-Cache Routing (Request-Level Correlated ZMQ KV & Render Proof)",
+      "status": "PASS",
+      "execution_status": "PASS",
+      "capability_status": "PASS",
+      "timestamp": "2026-10-22T22:09:03Z",
+      "artifact": "T04-precise-prefix-cache.json"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "name": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+    "instance": "c3-standard-22",
+    "role": "cpu-inference",
+    "capacity": {
+      "cpu": "22",
+      "ephemeral-storage": "98831908Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "90619216Ki",
+      "pods": "110"
+    },
+    "allocatable": {
+      "cpu": "21875m",
+      "ephemeral-storage": "47060071478",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "83301712Ki",
+      "pods": "110"
+    },
+    "images": [
+      [
+        "docker.io/vllm/vllm-openai-cpu@sha256:495c84fe30f3572b83a78100a1e8ba423dbb77fc532ecefebe114e6b77327bd9",
+        "docker.io/vllm/vllm-openai-cpu:v0.31.0"
+      ],
+      [
+        "docker.io/envoyproxy/envoy@sha256:85500e28ed088ec39ff0adc1be3d358a8ad062926aaa62c36b28bde00919e4e8",
+        "docker.io/envoyproxy/envoy:distroless-v1.33.2"
+      ]
+    ]
+  },
+  {
+    "name": "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf",
+    "instance": "e2-standard-4",
+    "role": "system",
+    "capacity": {
+      "cpu": "4",
+      "ephemeral-storage": "47227284Ki",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "16379980Ki",
+      "pods": "110"
+    },
+    "allocatable": {
+      "cpu": "3920m",
+      "ephemeral-storage": "18828602911",
+      "hugepages-1Gi": "0",
+      "hugepages-2Mi": "0",
+      "memory": "13591628Ki",
+      "pods": "110"
+    },
+    "images": [
+      [
+        "docker.io/envoyproxy/envoy@sha256:85500e28ed088ec39ff0adc1be3d358a8ad062926aaa62c36b28bde00919e4e8",
+        "docker.io/envoyproxy/envoy:distroless-v1.33.2"
+      ]
+    ]
+  }
+]

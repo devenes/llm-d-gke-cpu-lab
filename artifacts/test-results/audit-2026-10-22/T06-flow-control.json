@@ -1,0 +1,88 @@
+{
+  "test_id": "T06",
+  "test_name": "Flow Control and Priority Bands (Audited A/B Comparison)",
+  "timestamp": "2026-10-22T21:18:58Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "baseline_without_flow_control_accepts_all_without_429",
+      "passed": true
+    },
+    {
+      "criterion": "flow_control_protects_100_percent_of_premium_traffic",
+      "passed": true
+    },
+    {
+      "criterion": "flow_control_sheds_excess_best_effort_with_429",
+      "passed": true
+    },
+    {
+      "criterion": "premium_ttft_faster_than_best_effort_p95_under_flow_control",
+      "passed": true
+    }
+  ],
+  "condition_a_flow_control_disabled": {
+    "condition": "flow_control_disabled",
+    "priority_headers_enabled": false,
+    "wall_time_seconds": 6.006,
+    "premium_traffic": {
+      "priority": 0,
+      "sent": 4,
+      "succeeded_200": 4,
+      "rejected_429": 0,
+      "ttft_p50_seconds": 0.749,
+      "ttft_p95_seconds": 0.7642,
+      "output_tokens_total": 32
+    },
+    "best_effort_traffic": {
+      "priority": 0,
+      "sent": 12,
+      "succeeded_200": 12,
+      "rejected_429": 0,
+      "dropped_reasons": [],
+      "ttft_p50_seconds": 0.8367,
+      "ttft_p95_seconds": 0.9391,
+      "output_tokens_total": 576
+    },
+    "epp_flow_control_metrics_delta": {
+      "priority_100_dispatched": 0.0,
+      "priority_neg10_dispatched": 0.0,
+      "rejected_capacity_total": 0.0
+    }
+  },
+  "condition_b_flow_control_enabled": {
+    "condition": "flow_control_enabled",
+    "priority_headers_enabled": true,
+    "wall_time_seconds": 11.823,
+    "premium_traffic": {
+      "priority": 100,
+      "sent": 4,
+      "succeeded_200": 4,
+      "rejected_429": 0,
+      "ttft_p50_seconds": 3.3214,
+      "ttft_p95_seconds": 3.3601,
+      "output_tokens_total": 32
+    },
+    "best_effort_traffic": {
+      "priority": -10,
+      "sent": 12,
+      "succeeded_200": 10,
+      "rejected_429": 2,
+      "dropped_reasons": [
+        "rejected-saturated"
+      ],
+      "ttft_p50_seconds": 4.266,
+      "ttft_p95_seconds": 7.184,
+      "output_tokens_total": 480
+    },
+    "epp_flow_control_metrics_delta": {
+      "priority_100_dispatched": 4.0,
+      "priority_neg10_dispatched": 12.0,
+      "rejected_capacity_total": 2.0
+    }
+  }
+}

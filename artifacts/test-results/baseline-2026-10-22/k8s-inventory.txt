@@ -1,0 +1,36 @@
+NAME                                             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS        IMAGES                                                                                            SELECTOR
+deployment.apps/experimental-small-vllm-decode   2/2     2            2           56m   modelserver       docker.io/vllm/vllm-openai-cpu:v0.31.0                                                            llm-d.ai/accelerator-variant=cpu,llm-d.ai/accelerator-vendor=intel,llm-d.ai/guide=optimized-baseline,llm-d.ai/model=Qwen2.5-0.5B-Instruct,llm-d.ai/profile=experimental-small,llm-d.ai/role=decode
+deployment.apps/llm-d-router-epp                 1/1     1            1           64m   envoy-proxy,epp   docker.io/envoyproxy/envoy:distroless-v1.33.2,ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0   llm-d-router-gateway=llm-d-router-epp
+
+NAME                                                  READY   STATUS    RESTARTS   AGE   IP           NODE                                                 NOMINATED NODE   READINESS GATES
+pod/experimental-small-vllm-decode-5f848d95f7-87nlp   1/1     Running   0          21m   10.20.1.23   gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4   <none>           <none>
+pod/experimental-small-vllm-decode-5f848d95f7-vc7ns   1/1     Running   0          19m   10.20.1.24   gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4   <none>           <none>
+pod/llm-d-router-epp-d954c8d4b-d92vs                  2/2     Running   0          35m   10.20.0.7    gke-llm-d-cpu-lab-system-pool-474f1281-ghxf          <none>           <none>
+
+NAME                                                 TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                    AGE   SELECTOR
+service/experimental-small-vllm-vllm-basic-service   ClusterIP   10.30.11.18   <none>        8000/TCP                   56m   llm-d.ai/accelerator-variant=cpu,llm-d.ai/accelerator-vendor=intel,llm-d.ai/guide=optimized-baseline,llm-d.ai/model=Qwen2.5-0.5B-Instruct,llm-d.ai/profile=experimental-small,llm-d.ai/role=decode
+service/llm-d-router-epp                             ClusterIP   10.30.1.73    <none>        9002/TCP,9090/TCP,80/TCP   64m   llm-d-router-gateway=llm-d-router-epp
+service/llm-d-router-epp-model-servers               ClusterIP   None          <none>        8000/TCP                   64m   llm-d.ai/guide=optimized-baseline
+
+NAME                                                   ENDPOINTS                                      AGE
+endpoints/experimental-small-vllm-vllm-basic-service   10.20.1.23:8000,10.20.1.24:8000                56m
+endpoints/llm-d-router-epp                             10.20.0.7:9002,10.20.0.7:9090,10.20.0.7:8081   64m
+endpoints/llm-d-router-epp-model-servers               10.20.1.23:8000,10.20.1.24:8000                64m
+
+NAME                                                                              ADDRESSTYPE   PORTS            ENDPOINTS               AGE
+endpointslice.discovery.k8s.io/experimental-small-vllm-vllm-basic-service-jg8tj   IPv4          8000             10.20.1.23,10.20.1.24   56m
+endpointslice.discovery.k8s.io/llm-d-router-epp-9w6s9                             IPv4          9090,8081,9002   10.20.0.7               64m
+endpointslice.discovery.k8s.io/llm-d-router-epp-model-servers-7b2xj               IPv4          8000             10.20.1.23,10.20.1.24   64m
+
+NAME                                                     AGE
+inferencepool.inference.networking.k8s.io/llm-d-router   64m
+
+NAME                                              INFERENCE POOLS   PRIORITY   AGE
+inferenceobjective.llm-d.ai/best-effort-traffic                     -10        64m
+inferenceobjective.llm-d.ai/premium-traffic                         100        64m
+inferenceobjective.llm-d.ai/standard-traffic                        0          64m
+
+NAME                                                                                                              AGE
+podmonitoring.monitoring.googleapis.com/gke-ac-5fc7d6c55e435c9003a323e6629635e266383d4a2dd6ea79d8dd99bfd1cf114a   56m
+podmonitoring.monitoring.googleapis.com/llm-d-router                                                              64m
+podmonitoring.monitoring.googleapis.com/vllm-cpu-modelserver                                                      56m

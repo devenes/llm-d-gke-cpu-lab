@@ -1,0 +1,6 @@
+nameReference:
+  - kind: ServiceAccount
+    version: v1
+    fieldSpecs:
+      - path: spec/template/spec/serviceAccountName
+        kind: Deployment

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-d-cpu-lab
+  labels:
+    app.kubernetes.io/name: llm-d-cpu-lab
+    app.kubernetes.io/part-of: llm-d-gke-cpu-lab
+    llm-d.ai/accelerator-variant: cpu

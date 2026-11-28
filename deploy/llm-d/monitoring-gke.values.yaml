@@ -1,0 +1,8 @@
+## Enables Google Cloud Managed Service for Prometheus (GMP) monitoring for the llm-d Router on GKE.
+router:
+  monitoring:
+    provider:
+      name: gmp
+    interval: "10s"
+    prometheus:
+      enabled: true

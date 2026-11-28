@@ -1,0 +1,16 @@
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: vllm-cpu-modelserver
+  namespace: llm-d-cpu-lab
+  labels:
+    app.kubernetes.io/part-of: llm-d-gke-cpu-lab
+    llm-d.ai/accelerator-variant: cpu
+spec:
+  selector:
+    matchLabels:
+      llm-d.ai/role: decode
+  endpoints:
+    - port: modelserver
+      path: /metrics
+      interval: 15s

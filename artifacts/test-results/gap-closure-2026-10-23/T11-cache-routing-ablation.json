@@ -1,0 +1,103 @@
+{
+  "test_id": "T11",
+  "test_name": "Cache Routing Ablation Study (Basic Service vs Approx vs Precise)",
+  "timestamp": "2026-10-22T22:38:39Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "all_three_arms_completed_12_requests",
+      "passed": true
+    },
+    {
+      "criterion": "llmd_cache_routing_exceeds_basic_round_robin_hit_rate",
+      "passed": true
+    }
+  ],
+  "workload_spec": {
+    "distinct_prefixes": 3,
+    "rounds_per_prefix": 4,
+    "total_requests_per_arm": 12,
+    "theoretical_max_hit_rate_across_4_rounds": 0.75,
+    "note": "With 3 fresh prefixes each repeated 4 times (1 cold + 3 warm) across 2 replicas, cache-unaware L4 round-robin suffers 6 cold misses (3 in Round 0 + 3 on the opposite replica in Round 1 = ~48% hit rate), whereas llm-d Approx and Precise prefix-cache routing incur only 3 cold misses in Round 0 and achieve ~73% overall hit rate (~97% warm-round hit rate)."
+  },
+  "routing_interpretation": {
+    "cache_aware_vs_baseline": "Both llm-d cache-aware strategies (Approximate and Precise) significantly outperform cache-unaware L4 round-robin (~72.6% vs 48.4% hit rate; ~31-32% lower warm p95 TTFT).",
+    "precise_vs_approximate_scope": "In this 12-request non-evicting workload (where all 3 prefixes fit comfortably in vLLM RAM without KV block eviction), Approximate and Precise routing achieve identical prefix-cache token hits (5,760 tokens). Approximate routing exhibits slightly lower wall-clock time because it avoids per-request HTTP /v1/completions/render tokenization calls. This study does NOT claim general superiority of Precise over Approximate routing; Precise routing's specific advantage applies when memory pressure causes KV cache evictions (tracked via ZMQ BlockRemoved events) or sub-window staleness.",
+    "t02_vs_t11_baseline_service_methodology": "In T02, testing svc/experimental-small-vllm-vllm-basic-service via a single 'kubectl port-forward svc/...' session resulted in a 10/0 pod split because kubectl resolves the Service selector once on the client to a single Pod IP (and kube-proxy L4 load balancing operates per TCP connection, not per HTTP request over keep-alive connections). In T11, Arm 1 opened separate port-forward tunnels to each Ready Pod endpoint and alternated requests (req_idx % 2) to emulate connection-level L4 round-robin (6/6 pod split)."
+  },
+  "arms": {
+    "basic_k8s_service": {
+      "strategy": "basic_k8s_service",
+      "total_requests": 12,
+      "successful_requests": 12,
+      "wall_time_seconds": 18.21,
+      "overall_prefix_queries_delta": 7932.0,
+      "overall_prefix_hits_delta": 3840.0,
+      "overall_prefix_cache_hit_rate": 0.4841,
+      "all_rounds_ttft_p50_seconds": 0.7832,
+      "warm_rounds_ttft_p50_seconds": 0.6711,
+      "warm_rounds_ttft_p95_seconds": 1.0046,
+      "e2e_p50_seconds": 1.1478,
+      "output_token_throughput_tps": 5.55,
+      "per_pod_requests": {
+        "experimental-small-vllm-decode-648ffb78d4-flh2j": 6.0,
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt": 6.0
+      },
+      "kubectl_top_pods": [
+        "experimental-small-vllm-decode-648ffb78d4-flh2j   203m   8478Mi   ",
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt   239m   8513Mi   ",
+        "llm-d-router-epp-668fdb6d7-vsxnq                  66m    38Mi"
+      ]
+    },
+    "llmd_approx_prefix_cache": {
+      "strategy": "llmd_approx_prefix_cache",
+      "total_requests": 12,
+      "successful_requests": 12,
+      "wall_time_seconds": 14.689,
+      "overall_prefix_queries_delta": 7932.0,
+      "overall_prefix_hits_delta": 5760.0,
+      "overall_prefix_cache_hit_rate": 0.7262,
+      "all_rounds_ttft_p50_seconds": 0.6968,
+      "warm_rounds_ttft_p50_seconds": 0.6733,
+      "warm_rounds_ttft_p95_seconds": 0.7438,
+      "e2e_p50_seconds": 1.0883,
+      "output_token_throughput_tps": 8.92,
+      "per_pod_requests": {
+        "experimental-small-vllm-decode-648ffb78d4-flh2j": 4.0,
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt": 8.0
+      },
+      "kubectl_top_pods": [
+        "experimental-small-vllm-decode-648ffb78d4-flh2j   221m   8477Mi   ",
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt   81m    8513Mi   ",
+        "llm-d-router-epp-668fdb6d7-vsxnq                  64m    38Mi"
+      ]
+    },
+    "llmd_precise_prefix_cache": {
+      "strategy": "llmd_precise_prefix_cache",
+      "total_requests": 12,
+      "successful_requests": 12,
+      "wall_time_seconds": 15.804,
+      "overall_prefix_queries_delta": 7944.0,
+      "overall_prefix_hits_delta": 5760.0,
+      "overall_prefix_cache_hit_rate": 0.7251,
+      "all_rounds_ttft_p50_seconds": 0.666,
+      "warm_rounds_ttft_p50_seconds": 0.6645,
+      "warm_rounds_ttft_p95_seconds": 0.676,
+      "e2e_p50_seconds": 1.0763,
+      "output_token_throughput_tps": 6.52,
+      "per_pod_requests": {
+        "experimental-small-vllm-decode-648ffb78d4-flh2j": 4.0,
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt": 8.0
+      },
+      "kubectl_top_pods": [
+        "experimental-small-vllm-decode-648ffb78d4-flh2j   500m   8477Mi   ",
+        "experimental-small-vllm-decode-648ffb78d4-mjlnt   74m    8513Mi   ",
+        "llm-d-router-epp-59667ffd58-k27ts                 130m   38Mi"
+      ]
+    }
+  }
+}

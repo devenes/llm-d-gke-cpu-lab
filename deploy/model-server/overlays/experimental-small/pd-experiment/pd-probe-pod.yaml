@@ -1,0 +1,61 @@
+# Experimental P/D Disaggregation CPU Probe Manifests (T08).
+# Used by T08 to empirically inspect KV transfer connector availability and
+# CPU platform compatibility inside docker.io/vllm/vllm-openai-cpu:v0.31.0.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pd-cpu-connector-probe
+  namespace: llm-d-cpu-lab
+  labels:
+    app.kubernetes.io/part-of: llm-d-gke-cpu-lab
+    llm-d.ai/test: t08-pd-feasibility
+spec:
+  restartPolicy: Never
+  nodeSelector:
+    role: cpu-inference
+  containers:
+    - name: probe
+      image: docker.io/vllm/vllm-openai-cpu:v0.31.0
+      command: ["python3", "-c"]
+      args:
+        - |
+          import json, importlib
+          from vllm.config import KVTransferConfig
+          from vllm.distributed.kv_transfer.kv_connector.factory import KVConnectorFactory
+          from vllm.platforms import current_platform
+
+          report = {
+              "vllm_platform": str(current_platform),
+              "platform_device_type": getattr(current_platform, "device_type", None),
+              "is_cuda": bool(getattr(current_platform, "is_cuda", lambda: False)()),
+              "is_cpu": bool(getattr(current_platform, "is_cpu", lambda: False)()),
+              "registered_connectors": list(getattr(KVConnectorFactory, "_registry", {}).keys()),
+              "packages": {},
+              "connector_class_resolution": {}
+          }
+
+          for pkg in ["nixl", "ucx", "mooncake", "lmcache", "torch", "zmq"]:
+              try:
+                  m = importlib.import_module(pkg)
+                  report["packages"][pkg] = {"installed": True, "version": getattr(m, "__version__", "unknown")}
+              except Exception as e:
+                  report["packages"][pkg] = {"installed": False, "error": f"{type(e).__name__}: {e}"}
+
+          for cname in ["NixlConnector", "LMCacheConnectorV1", "MooncakeConnector", "ExampleConnector"]:
+              try:
+                  cfg = KVTransferConfig(kv_connector=cname, kv_role="kv_both")
+                  cls = KVConnectorFactory.get_connector_class(cfg)
+                  report["connector_class_resolution"][cname] = {"class_importable": True, "class": str(cls)}
+              except Exception as e:
+                  report["connector_class_resolution"][cname] = {"class_importable": False, "error": f"{type(e).__name__}: {e}"}
+
+          print("PD_PROBE_JSON_START")
+          print(json.dumps(report, indent=2))
+          print("PD_PROBE_JSON_END")
+      resources:
+        requests:
+          cpu: "1"
+          memory: 2Gi
+        limits:
+          cpu: "2"
+          memory: 4Gi

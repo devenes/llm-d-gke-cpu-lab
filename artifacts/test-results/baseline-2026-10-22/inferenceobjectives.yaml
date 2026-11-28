@@ -1,0 +1,56 @@
+apiVersion: v1
+items:
+- apiVersion: llm-d.ai/v1
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"llm-d.ai/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"llm-d.ai/guide":"optimized-baseline","llm-d.ai/inference-serving":"true"},"name":"best-effort-traffic","namespace":"llm-d-cpu-lab"},"spec":{"poolRef":{"name":"llm-d-router"},"priority":-10}}
+    creationTimestamp: "2026-10-22T19:43:00Z"
+    generation: 1
+    labels:
+      llm-d.ai/guide: optimized-baseline
+      llm-d.ai/inference-serving: "true"
+    name: best-effort-traffic
+    namespace: llm-d-cpu-lab
+    resourceVersion: "1792698180320543003"
+    uid: c3db30bd-fdbb-48c2-8332-11e76549d5fd
+  spec:
+    priority: -10
+- apiVersion: llm-d.ai/v1
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"llm-d.ai/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"llm-d.ai/guide":"optimized-baseline","llm-d.ai/inference-serving":"true"},"name":"premium-traffic","namespace":"llm-d-cpu-lab"},"spec":{"poolRef":{"name":"llm-d-router"},"priority":100}}
+    creationTimestamp: "2026-10-22T19:42:58Z"
+    generation: 1
+    labels:
+      llm-d.ai/guide: optimized-baseline
+      llm-d.ai/inference-serving: "true"
+    name: premium-traffic
+    namespace: llm-d-cpu-lab
+    resourceVersion: "1792698179019535018"
+    uid: 26c842bf-0033-4578-868a-26fff71931dc
+  spec:
+    priority: 100
+- apiVersion: llm-d.ai/v1
+  kind: InferenceObjective
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"llm-d.ai/v1alpha2","kind":"InferenceObjective","metadata":{"annotations":{},"labels":{"llm-d.ai/guide":"optimized-baseline","llm-d.ai/inference-serving":"true"},"name":"standard-traffic","namespace":"llm-d-cpu-lab"},"spec":{"poolRef":{"name":"llm-d-router"},"priority":0}}
+    creationTimestamp: "2026-10-22T19:42:59Z"
+    generation: 1
+    labels:
+      llm-d.ai/guide: optimized-baseline
+      llm-d.ai/inference-serving: "true"
+    name: standard-traffic
+    namespace: llm-d-cpu-lab
+    resourceVersion: "1792698179674927010"
+    uid: 2401b86f-e81c-4be2-8671-ad0e4e91b2bb
+  spec:
+    priority: 0
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,38 @@
+## Optimized Baseline router configuration for CPU inference.
+## Layer on top of: deploy/llm-d/base.values.yaml
+## Combines approximate prefix-cache affinity filtering with in-flight token load scoring.
+
+router:
+  extraServicePorts:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8081
+
+  epp:
+    pluginsConfigFile: "optimized-baseline-plugins.yaml"
+    pluginsCustomConfig:
+      optimized-baseline-plugins.yaml: |
+        apiVersion: llm-d.ai/v1
+        kind: EndpointPickerConfig
+        # Note: Upstream default peakPrefillThroughput (15928 tok/s) is calibrated
+        # for Qwen3-32B on 2x H100 GPUs. For CPU inference on Intel Sapphire Rapids
+        # (C3), prefill throughput is ~250-500 tok/s per replica. Setting a
+        # CPU-calibrated peakPrefillThroughput (350) allows the saturation-aware
+        # override to spread load across CPU replicas under concurrent bursts.
+        plugins:
+          - type: approx-prefix-cache-producer
+          - type: inflight-load-producer
+          - type: prefix-cache-affinity-filter
+            parameters:
+              peakPrefillThroughput: 350
+          - type: token-load-scorer
+        schedulingProfiles:
+          - name: default
+            plugins:
+              - pluginRef: prefix-cache-affinity-filter
+              - pluginRef: token-load-scorer
+
+  modelServers:
+    matchLabels:
+      llm-d.ai/guide: "optimized-baseline"

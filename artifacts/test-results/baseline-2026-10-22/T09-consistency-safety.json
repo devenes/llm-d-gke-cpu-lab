@@ -1,0 +1,80 @@
+{
+  "test_id": "T09",
+  "test_name": "Infrastructure Consistency, Monitoring & CPU-Only Safety Verification",
+  "timestamp": "2026-10-22T20:36:44Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "terraform_plan_zero_drift": true,
+  "terraform_plan_exit_code": 0,
+  "live_pod_accelerator_violations": [],
+  "git_tracked_secret_or_state_violations": [],
+  "gmp_podmonitoring_resources": [
+    {
+      "name": "gke-ac-5fc7d6c55e435c9003a323e6629635e266383d4a2dd6ea79d8dd99bfd1cf114a",
+      "endpoints": [
+        {
+          "interval": "15s",
+          "path": "/metrics",
+          "port": 8000,
+          "scheme": "http"
+        }
+      ],
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-22T19:51:07Z",
+          "lastUpdateTime": "2026-10-22T19:51:07Z",
+          "status": "True",
+          "type": "ConfigurationCreateSuccess"
+        }
+      ]
+    },
+    {
+      "name": "llm-d-router",
+      "endpoints": [
+        {
+          "authorization": {
+            "credentials": {
+              "secret": {
+                "key": "token",
+                "name": "llm-d-router-metrics-reader-secret"
+              }
+            },
+            "type": "Bearer"
+          },
+          "interval": "10s",
+          "path": "/metrics",
+          "port": "metrics",
+          "scheme": "http"
+        }
+      ],
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-22T19:43:14Z",
+          "lastUpdateTime": "2026-10-22T19:43:14Z",
+          "status": "True",
+          "type": "ConfigurationCreateSuccess"
+        }
+      ]
+    },
+    {
+      "name": "vllm-cpu-modelserver",
+      "endpoints": [
+        {
+          "interval": "15s",
+          "path": "/metrics",
+          "port": "modelserver"
+        }
+      ],
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-22T19:51:09Z",
+          "lastUpdateTime": "2026-10-22T19:51:09Z",
+          "status": "True",
+          "type": "ConfigurationCreateSuccess"
+        }
+      ]
+    }
+  ],
+  "teardown_script_present": true
+}

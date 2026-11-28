@@ -1,0 +1,58 @@
+{
+  "test_id": "T15",
+  "test_name": "End-to-End Reproducibility Verification Across Independent Run Directories",
+  "timestamp": "2026-10-22T22:10:04Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "clean_directory_repro_run_completed",
+      "passed": true
+    },
+    {
+      "criterion": "all_repro_statuses_match_audit_pass",
+      "passed": true
+    }
+  ],
+  "repro_output_directory": "artifacts/test-results/repro-2026-10-22",
+  "comparisons": [
+    {
+      "test_id": "T00",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/repro-2026-10-22/T00-preflight.json"
+    },
+    {
+      "test_id": "T01",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/repro-2026-10-22/T01-smoke-test.json"
+    },
+    {
+      "test_id": "T02",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/repro-2026-10-22/T02-epp-routing.json"
+    },
+    {
+      "test_id": "T03",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/repro-2026-10-22/T03-prefix-cache-routing.json"
+    },
+    {
+      "test_id": "T04",
+      "audit_status": "PASS",
+      "repro_status": "PASS",
+      "matched": true,
+      "repro_artifact": "artifacts/test-results/repro-2026-10-22/T04-precise-prefix-cache.json"
+    }
+  ]
+}

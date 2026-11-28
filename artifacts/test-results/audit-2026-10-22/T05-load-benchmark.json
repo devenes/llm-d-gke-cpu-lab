@@ -1,0 +1,426 @@
+{
+  "test_id": "T05",
+  "test_name": "Load-Aware Routing and Concurrency Benchmark (3 Repetitions per Level)",
+  "timestamp": "2026-10-22T21:12:40Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "three_repetitions_executed_per_concurrency",
+      "passed": true
+    },
+    {
+      "criterion": "zero_errors_up_to_concurrency_8",
+      "passed": true
+    },
+    {
+      "criterion": "throughput_scales_with_concurrency",
+      "passed": true
+    }
+  ],
+  "benchmark_matrix": [
+    {
+      "concurrency": 1,
+      "repetitions": 3,
+      "requests_per_repetition": 4,
+      "max_tokens_per_request": 20,
+      "total_errors_across_repetitions": 0,
+      "error_rate": 0.0,
+      "output_token_throughput_tps_mean": 17.93,
+      "output_token_throughput_tps_stdev": 0.13,
+      "ttft_p50_seconds_mean": 0.6321,
+      "ttft_p95_seconds_mean": 0.6413,
+      "e2e_p95_seconds_mean": 1.1302,
+      "prefix_cache_hit_rate_mean": 0.862,
+      "trials": [
+        {
+          "repetition": 1,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 4.498,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 17.79,
+          "server_output_tps": 17.79,
+          "ttft_p50_seconds": 0.6316,
+          "ttft_p95_seconds": 0.6364,
+          "e2e_p50_seconds": 1.1232,
+          "e2e_p95_seconds": 1.126,
+          "itl_mean_seconds": 0.0258,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        },
+        {
+          "repetition": 2,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 4.435,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 18.04,
+          "server_output_tps": 18.04,
+          "ttft_p50_seconds": 0.6323,
+          "ttft_p95_seconds": 0.639,
+          "e2e_p50_seconds": 1.1031,
+          "e2e_p95_seconds": 1.124,
+          "itl_mean_seconds": 0.025,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        },
+        {
+          "repetition": 3,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 4.451,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 17.97,
+          "server_output_tps": 17.97,
+          "ttft_p50_seconds": 0.6324,
+          "ttft_p95_seconds": 0.6485,
+          "e2e_p50_seconds": 1.1039,
+          "e2e_p95_seconds": 1.1405,
+          "itl_mean_seconds": 0.025,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "repetitions": 3,
+      "requests_per_repetition": 4,
+      "max_tokens_per_request": 20,
+      "total_errors_across_repetitions": 0,
+      "error_rate": 0.0,
+      "output_token_throughput_tps_mean": 33.68,
+      "output_token_throughput_tps_stdev": 1.31,
+      "ttft_p50_seconds_mean": 0.659,
+      "ttft_p95_seconds_mean": 0.7098,
+      "e2e_p95_seconds_mean": 1.2258,
+      "prefix_cache_hit_rate_mean": 0.862,
+      "trials": [
+        {
+          "repetition": 1,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 2.278,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 35.12,
+          "server_output_tps": 35.12,
+          "ttft_p50_seconds": 0.6373,
+          "ttft_p95_seconds": 0.6592,
+          "e2e_p50_seconds": 1.1304,
+          "e2e_p95_seconds": 1.1464,
+          "itl_mean_seconds": 0.0256,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        },
+        {
+          "repetition": 2,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 2.457,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 32.56,
+          "server_output_tps": 32.56,
+          "ttft_p50_seconds": 0.7016,
+          "ttft_p95_seconds": 0.8116,
+          "e2e_p50_seconds": 1.2187,
+          "e2e_p95_seconds": 1.2867,
+          "itl_mean_seconds": 0.0268,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        },
+        {
+          "repetition": 3,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 2.397,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 33.37,
+          "server_output_tps": 33.37,
+          "ttft_p50_seconds": 0.638,
+          "ttft_p95_seconds": 0.6586,
+          "e2e_p50_seconds": 1.1776,
+          "e2e_p95_seconds": 1.2442,
+          "itl_mean_seconds": 0.0287,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "repetitions": 3,
+      "requests_per_repetition": 4,
+      "max_tokens_per_request": 20,
+      "total_errors_across_repetitions": 0,
+      "error_rate": 0.0,
+      "output_token_throughput_tps_mean": 67.35,
+      "output_token_throughput_tps_stdev": 0.92,
+      "ttft_p50_seconds_mean": 0.6808,
+      "ttft_p95_seconds_mean": 0.6813,
+      "e2e_p95_seconds_mean": 1.1865,
+      "prefix_cache_hit_rate_mean": 0.862,
+      "trials": [
+        {
+          "repetition": 1,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 1.207,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 66.29,
+          "server_output_tps": 66.29,
+          "ttft_p50_seconds": 0.7066,
+          "ttft_p95_seconds": 0.7071,
+          "e2e_p50_seconds": 1.2036,
+          "e2e_p95_seconds": 1.2053,
+          "itl_mean_seconds": 0.0268,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        },
+        {
+          "repetition": 2,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 1.18,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 67.77,
+          "server_output_tps": 67.77,
+          "ttft_p50_seconds": 0.6689,
+          "ttft_p95_seconds": 0.6696,
+          "e2e_p50_seconds": 1.1787,
+          "e2e_p95_seconds": 1.1794,
+          "itl_mean_seconds": 0.0269,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        },
+        {
+          "repetition": 3,
+          "total_requests": 4,
+          "successful_requests": 4,
+          "error_count": 0,
+          "wall_time_seconds": 1.177,
+          "client_output_tokens": 80,
+          "server_prometheus_output_tokens": 80.0,
+          "client_output_tps": 67.99,
+          "server_output_tps": 67.99,
+          "ttft_p50_seconds": 0.6669,
+          "ttft_p95_seconds": 0.6673,
+          "e2e_p50_seconds": 1.1714,
+          "e2e_p95_seconds": 1.1749,
+          "itl_mean_seconds": 0.0267,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "concurrency": 8,
+      "repetitions": 3,
+      "requests_per_repetition": 8,
+      "max_tokens_per_request": 20,
+      "total_errors_across_repetitions": 0,
+      "error_rate": 0.0,
+      "output_token_throughput_tps_mean": 122.53,
+      "output_token_throughput_tps_stdev": 9.89,
+      "ttft_p50_seconds_mean": 0.7768,
+      "ttft_p95_seconds_mean": 0.7782,
+      "e2e_p95_seconds_mean": 1.3103,
+      "prefix_cache_hit_rate_mean": 0.862,
+      "trials": [
+        {
+          "repetition": 1,
+          "total_requests": 8,
+          "successful_requests": 8,
+          "error_count": 0,
+          "wall_time_seconds": 1.265,
+          "client_output_tokens": 160,
+          "server_prometheus_output_tokens": 160.0,
+          "client_output_tps": 126.51,
+          "server_output_tps": 126.51,
+          "ttft_p50_seconds": 0.7114,
+          "ttft_p95_seconds": 0.7124,
+          "e2e_p50_seconds": 1.2622,
+          "e2e_p95_seconds": 1.2631,
+          "itl_mean_seconds": 0.0292,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 8.0
+          }
+        },
+        {
+          "repetition": 2,
+          "total_requests": 8,
+          "successful_requests": 8,
+          "error_count": 0,
+          "wall_time_seconds": 1.438,
+          "client_output_tokens": 160,
+          "server_prometheus_output_tokens": 160.0,
+          "client_output_tps": 111.27,
+          "server_output_tps": 111.27,
+          "ttft_p50_seconds": 0.9273,
+          "ttft_p95_seconds": 0.9294,
+          "e2e_p50_seconds": 1.4344,
+          "e2e_p95_seconds": 1.4368,
+          "itl_mean_seconds": 0.027,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 8.0
+          }
+        },
+        {
+          "repetition": 3,
+          "total_requests": 8,
+          "successful_requests": 8,
+          "error_count": 0,
+          "wall_time_seconds": 1.232,
+          "client_output_tokens": 160,
+          "server_prometheus_output_tokens": 160.0,
+          "client_output_tps": 129.82,
+          "server_output_tps": 129.82,
+          "ttft_p50_seconds": 0.6916,
+          "ttft_p95_seconds": 0.6927,
+          "e2e_p50_seconds": 1.2284,
+          "e2e_p95_seconds": 1.2311,
+          "itl_mean_seconds": 0.0283,
+          "prefix_cache_hit_rate": 0.862,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "concurrency": 16,
+      "repetitions": 3,
+      "requests_per_repetition": 16,
+      "max_tokens_per_request": 20,
+      "total_errors_across_repetitions": 0,
+      "error_rate": 0.0,
+      "output_token_throughput_tps_mean": 224.65,
+      "output_token_throughput_tps_stdev": 11.14,
+      "ttft_p50_seconds_mean": 0.8442,
+      "ttft_p95_seconds_mean": 0.8466,
+      "e2e_p95_seconds_mean": 1.424,
+      "prefix_cache_hit_rate_mean": 0.858,
+      "trials": [
+        {
+          "repetition": 1,
+          "total_requests": 16,
+          "successful_requests": 16,
+          "error_count": 0,
+          "wall_time_seconds": 1.431,
+          "client_output_tokens": 320,
+          "server_prometheus_output_tokens": 320.0,
+          "client_output_tps": 223.64,
+          "server_output_tps": 223.64,
+          "ttft_p50_seconds": 0.9131,
+          "ttft_p95_seconds": 0.9157,
+          "e2e_p50_seconds": 1.4255,
+          "e2e_p95_seconds": 1.4281,
+          "itl_mean_seconds": 0.0288,
+          "prefix_cache_hit_rate": 0.858,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 16.0
+          }
+        },
+        {
+          "repetition": 2,
+          "total_requests": 16,
+          "successful_requests": 16,
+          "error_count": 0,
+          "wall_time_seconds": 1.354,
+          "client_output_tokens": 320,
+          "server_prometheus_output_tokens": 320.0,
+          "client_output_tps": 236.27,
+          "server_output_tps": 236.27,
+          "ttft_p50_seconds": 0.7809,
+          "ttft_p95_seconds": 0.7832,
+          "e2e_p50_seconds": 1.3497,
+          "e2e_p95_seconds": 1.3517,
+          "itl_mean_seconds": 0.0303,
+          "prefix_cache_hit_rate": 0.858,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 16.0
+          }
+        },
+        {
+          "repetition": 3,
+          "total_requests": 16,
+          "successful_requests": 16,
+          "error_count": 0,
+          "wall_time_seconds": 1.495,
+          "client_output_tokens": 320,
+          "server_prometheus_output_tokens": 320.0,
+          "client_output_tps": 214.05,
+          "server_output_tps": 214.05,
+          "ttft_p50_seconds": 0.8386,
+          "ttft_p95_seconds": 0.8408,
+          "e2e_p50_seconds": 1.4901,
+          "e2e_p95_seconds": 1.4923,
+          "itl_mean_seconds": 0.0351,
+          "prefix_cache_hit_rate": 0.858,
+          "per_replica_requests": {
+            "experimental-small-vllm-decode-5f848d95f7-87nlp": 0.0,
+            "experimental-small-vllm-decode-5f848d95f7-vc7ns": 16.0
+          }
+        }
+      ]
+    }
+  ],
+  "kubectl_top_pods_after_benchmark": [
+    "experimental-small-vllm-decode-5f848d95f7-87nlp   84m    8483Mi   ",
+    "experimental-small-vllm-decode-5f848d95f7-vc7ns   884m   8478Mi   ",
+    "llm-d-router-epp-d954c8d4b-4rr6p                  76m    40Mi"
+  ]
+}

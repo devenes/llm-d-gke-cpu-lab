@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-10-22T20:36:44Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "namespace": "llm-d-cpu-lab",
+  "results": [
+    {
+      "test_id": "T00",
+      "test_name": "Infrastructure Preflight & CPU-Only Verification",
+      "status": "PASS",
+      "timestamp": "2026-10-22T19:42:28Z",
+      "artifact": "T00-preflight.json"
+    },
+    {
+      "test_id": "T01",
+      "test_name": "CPU Model Serving Smoke Test",
+      "status": "PASS",
+      "timestamp": "2026-10-22T19:58:55Z",
+      "artifact": "T01-smoke-test.json"
+    },
+    {
+      "test_id": "T02",
+      "test_name": "Two Replicas and EPP Routing",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:04:02Z",
+      "artifact": "T02-epp-routing.json"
+    },
+    {
+      "test_id": "T03",
+      "test_name": "Prefix-Cache-Aware Routing (Approximate Indexer)",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:05:02Z",
+      "artifact": "T03-prefix-cache-routing.json"
+    },
+    {
+      "test_id": "T04",
+      "test_name": "Precise Prefix-Cache Routing (ZMQ KV Events & vLLM Render)",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:08:43Z",
+      "artifact": "T04-precise-prefix-cache.json"
+    },
+    {
+      "test_id": "T05",
+      "test_name": "Load-Aware Routing and Concurrency Benchmark",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:10:31Z",
+      "artifact": "T05-load-benchmark.json"
+    },
+    {
+      "test_id": "T06",
+      "test_name": "Flow Control and Traffic Prioritization",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:11:57Z",
+      "artifact": "T06-flow-control.json"
+    },
+    {
+      "test_id": "T07",
+      "test_name": "Kubernetes Scaling, Rollout, and Failure Recovery",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:34:44Z",
+      "artifact": "T07-scaling-recovery.json"
+    },
+    {
+      "test_id": "T08",
+      "test_name": "Prefill/Decode (P/D) Disaggregation Feasibility on CPU",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:35:12Z",
+      "artifact": "T08-pd-feasibility.json"
+    },
+    {
+      "test_id": "T09",
+      "test_name": "Infrastructure Consistency, Monitoring & CPU-Only Safety Verification",
+      "status": "PASS",
+      "timestamp": "2026-10-22T20:36:44Z",
+      "artifact": "T09-consistency-safety.json"
+    }
+  ]
+}

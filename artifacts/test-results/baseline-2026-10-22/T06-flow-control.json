@@ -1,0 +1,78 @@
+{
+  "test_id": "T06",
+  "test_name": "Flow Control and Traffic Prioritization",
+  "timestamp": "2026-10-22T20:11:57Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "flow_control_feature_gate_verified": true,
+  "premium_interactive_traffic": {
+    "priority": 100,
+    "objective": "premium-traffic",
+    "sent": 3,
+    "succeeded_200": 3,
+    "ttft_p50_seconds": 2.8112,
+    "ttft_p95_seconds": 2.8623
+  },
+  "best_effort_batch_traffic": {
+    "priority": -10,
+    "objective": "best-effort-traffic",
+    "sent": 12,
+    "succeeded_200": 10,
+    "rejected_429": 2,
+    "dropped_reasons": [
+      "rejected-saturated"
+    ],
+    "ttft_p50_seconds": 3.4939,
+    "ttft_p95_seconds": 6.3489
+  },
+  "epp_flow_control_metrics_delta": {
+    "priority_100_queued_dispatched": 3.0,
+    "priority_neg10_queued_dispatched": 12.0,
+    "rejected_capacity_total": 2.0
+  },
+  "epp_metrics_before": {
+    "ready_endpoints": 2.0,
+    "request_total": 0.0,
+    "request_error_total": 0.0,
+    "scheduler_attempts_success": 0.0,
+    "render_success_total": 0.0,
+    "render_failures_total": 0.0,
+    "kv_active_subscribers": 0.0,
+    "kv_messages_received_total": 0.0,
+    "kv_index_admissions_total": 0.0,
+    "kv_index_lookup_requests_total": 0.0,
+    "kv_index_lookup_hits_total": 0.0,
+    "prefix_predicted_cached_tokens_sum": 0.0,
+    "prefix_prompt_tokens_sum": 0.0,
+    "flow_control_pool_saturation": 0.0,
+    "flow_control_queue_size": 0.0,
+    "flow_control_pri_100_count": 0.0,
+    "flow_control_pri_0_count": 0.0,
+    "flow_control_pri_neg10_count": 0.0,
+    "flow_control_rejected_capacity": 0.0,
+    "raw_series_count": 533
+  },
+  "epp_metrics_after": {
+    "ready_endpoints": 2.0,
+    "request_total": 13.0,
+    "request_error_total": 2.0,
+    "scheduler_attempts_success": 13.0,
+    "render_success_total": 0.0,
+    "render_failures_total": 0.0,
+    "kv_active_subscribers": 0.0,
+    "kv_messages_received_total": 0.0,
+    "kv_index_admissions_total": 0.0,
+    "kv_index_lookup_requests_total": 0.0,
+    "kv_index_lookup_hits_total": 0.0,
+    "prefix_predicted_cached_tokens_sum": 0.0,
+    "prefix_prompt_tokens_sum": 323.0,
+    "flow_control_pool_saturation": 0.0,
+    "flow_control_queue_size": 0.0,
+    "flow_control_pri_100_count": 3.0,
+    "flow_control_pri_0_count": 0.0,
+    "flow_control_pri_neg10_count": 12.0,
+    "flow_control_rejected_capacity": 2.0,
+    "raw_series_count": 1426
+  }
+}

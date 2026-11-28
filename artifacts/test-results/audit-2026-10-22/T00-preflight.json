@@ -1,0 +1,91 @@
+{
+  "test_id": "T00",
+  "test_name": "Infrastructure Preflight & CPU-Only Verification",
+  "timestamp": "2026-10-22T20:59:51Z",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "profile": "experimental-small",
+  "project_id": "your-gcp-project-id",
+  "region": "us-west4",
+  "zone": "us-west4-a",
+  "cluster_name": "llm-d-cpu-lab",
+  "cluster_status": "RUNNING",
+  "cluster_version": "1.36.4-gke.1495002",
+  "missing_required_apis": [],
+  "software_versions": {
+    "llm_d_tag": "v1.0.0",
+    "llm_d_commit": "378b42d18dabe0b9c4ced4e6f3670d93b52db08e",
+    "router_chart_version": "v1.0.0",
+    "gaie_version": "v1.6.2",
+    "vllm_cpu_image": "docker.io/vllm/vllm-openai-cpu:v0.31.0",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "accelerator_count": 0,
+  "node_pools": [
+    {
+      "name": "cpu-inference-pool",
+      "status": "RUNNING",
+      "machine_type": "c3-standard-22",
+      "disk_type": "pd-balanced",
+      "disk_size_gb": 100,
+      "initial_node_count": 1,
+      "autoscaling_enabled": false,
+      "service_account": "llm-d-cpu-lab-node-sa@your-gcp-project-id.iam.gserviceaccount.com",
+      "accelerators": []
+    },
+    {
+      "name": "system-pool",
+      "status": "RUNNING",
+      "machine_type": "e2-standard-4",
+      "disk_type": "pd-balanced",
+      "disk_size_gb": 50,
+      "initial_node_count": 1,
+      "autoscaling_enabled": false,
+      "service_account": "llm-d-cpu-lab-node-sa@your-gcp-project-id.iam.gserviceaccount.com",
+      "accelerators": []
+    }
+  ],
+  "node_count": 2,
+  "nodes": [
+    {
+      "name": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+      "instance_type": "c3-standard-22",
+      "role": "cpu-inference",
+      "cpu_capacity": "22",
+      "cpu_allocatable": "21875m",
+      "memory_allocatable": "83301712Ki",
+      "gpu_capacity": "0",
+      "tpu_capacity": "0"
+    },
+    {
+      "name": "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf",
+      "instance_type": "e2-standard-4",
+      "role": "system",
+      "cpu_capacity": "4",
+      "cpu_allocatable": "3920m",
+      "memory_allocatable": "13591628Ki",
+      "gpu_capacity": "0",
+      "tpu_capacity": "0"
+    }
+  ],
+  "terraform_zero_drift": true,
+  "acceptance_criteria": [
+    {
+      "criterion": "cluster_running",
+      "passed": true
+    },
+    {
+      "criterion": "zero_accelerators",
+      "passed": true
+    },
+    {
+      "criterion": "required_gcp_apis_enabled",
+      "passed": true
+    },
+    {
+      "criterion": "terraform_plan_zero_drift",
+      "passed": true
+    }
+  ]
+}

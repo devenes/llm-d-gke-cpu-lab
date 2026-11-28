@@ -1,0 +1,96 @@
+{
+  "test_id": "T05",
+  "test_name": "Load-Aware Routing and Concurrency Benchmark",
+  "timestamp": "2026-10-22T20:10:31Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "cpu_calibration_notes": "peakPrefillThroughput calibrated to 350 tokens/sec for CPU prefill on c3-standard-22 (vs 15928 H100 GPU default) so saturation override spreads concurrent bursts across both replicas.",
+  "benchmark_matrix": [
+    {
+      "concurrency": 1,
+      "total_requests": 4,
+      "successful_requests": 4,
+      "error_rate": 0.0,
+      "wall_time_seconds": 5.297,
+      "request_throughput_rps": 0.755,
+      "output_token_throughput_tps": 14.35,
+      "ttft_p50_seconds": 0.6969,
+      "ttft_p95_seconds": 0.7243,
+      "prefix_cache_hit_rate": 0.3565,
+      "per_replica_requests": {
+        "experimental-small-vllm-decode-7fb8546b89-s5rbv": 2.0,
+        "experimental-small-vllm-decode-7fb8546b89-v2kg2": 2.0
+      }
+    },
+    {
+      "concurrency": 2,
+      "total_requests": 4,
+      "successful_requests": 4,
+      "error_rate": 0.0,
+      "wall_time_seconds": 4.139,
+      "request_throughput_rps": 0.966,
+      "output_token_throughput_tps": 19.33,
+      "ttft_p50_seconds": 0.6368,
+      "ttft_p95_seconds": 0.6585,
+      "prefix_cache_hit_rate": 0.7141,
+      "per_replica_requests": {
+        "experimental-small-vllm-decode-7fb8546b89-s5rbv": 2.0,
+        "experimental-small-vllm-decode-7fb8546b89-v2kg2": 2.0
+      }
+    },
+    {
+      "concurrency": 4,
+      "total_requests": 4,
+      "successful_requests": 4,
+      "error_rate": 0.0,
+      "wall_time_seconds": 1.816,
+      "request_throughput_rps": 2.202,
+      "output_token_throughput_tps": 44.04,
+      "ttft_p50_seconds": 0.7225,
+      "ttft_p95_seconds": 0.7774,
+      "prefix_cache_hit_rate": 0.7121,
+      "per_replica_requests": {
+        "experimental-small-vllm-decode-7fb8546b89-s5rbv": 1.0,
+        "experimental-small-vllm-decode-7fb8546b89-v2kg2": 3.0
+      }
+    },
+    {
+      "concurrency": 8,
+      "total_requests": 8,
+      "successful_requests": 8,
+      "error_rate": 0.0,
+      "wall_time_seconds": 1.942,
+      "request_throughput_rps": 4.119,
+      "output_token_throughput_tps": 78.26,
+      "ttft_p50_seconds": 0.7896,
+      "ttft_p95_seconds": 0.8023,
+      "prefix_cache_hit_rate": 0.7126,
+      "per_replica_requests": {
+        "experimental-small-vllm-decode-7fb8546b89-s5rbv": 3.0,
+        "experimental-small-vllm-decode-7fb8546b89-v2kg2": 5.0
+      }
+    },
+    {
+      "concurrency": 16,
+      "total_requests": 16,
+      "successful_requests": 16,
+      "error_rate": 0.0,
+      "wall_time_seconds": 2.083,
+      "request_throughput_rps": 7.681,
+      "output_token_throughput_tps": 145.93,
+      "ttft_p50_seconds": 0.8495,
+      "ttft_p95_seconds": 0.8688,
+      "prefix_cache_hit_rate": 0.7077,
+      "per_replica_requests": {
+        "experimental-small-vllm-decode-7fb8546b89-s5rbv": 7.0,
+        "experimental-small-vllm-decode-7fb8546b89-v2kg2": 9.0
+      }
+    }
+  ],
+  "kubectl_top_pods_after_benchmark": [
+    "experimental-small-vllm-decode-7fb8546b89-s5rbv   1790m   8466Mi   ",
+    "experimental-small-vllm-decode-7fb8546b89-v2kg2   1112m   8476Mi   ",
+    "llm-d-router-epp-d954c8d4b-n8drw                  80m     39Mi"
+  ]
+}

@@ -1,0 +1,37 @@
+# Optional CPU-based HorizontalPodAutoscaler for experimental-small vLLM model server (T14).
+# Scales between 2 and 3 replicas within the single c3-standard-22 node (21,875m allocatable CPU).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: experimental-small-vllm-decode-hpa
+  namespace: llm-d-cpu-lab
+  labels:
+    app.kubernetes.io/part-of: llm-d-gke-cpu-lab
+    llm-d.ai/profile: experimental-small
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: experimental-small-vllm-decode
+  minReplicas: 2
+  maxReplicas: 3
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 30
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 15
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 75

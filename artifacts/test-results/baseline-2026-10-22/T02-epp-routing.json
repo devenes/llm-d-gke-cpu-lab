@@ -1,0 +1,114 @@
+{
+  "test_id": "T02",
+  "test_name": "Two Replicas and EPP Routing",
+  "timestamp": "2026-10-22T20:04:02Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "ready_replicas": 2,
+  "pods": [
+    {
+      "name": "experimental-small-vllm-decode-7fb8546b89-s5rbv",
+      "ip": "10.20.1.17",
+      "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "6",
+          "memory": "12Gi"
+        }
+      }
+    },
+    {
+      "name": "experimental-small-vllm-decode-7fb8546b89-v2kg2",
+      "ip": "10.20.1.18",
+      "node": "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "6",
+          "memory": "12Gi"
+        }
+      }
+    }
+  ],
+  "per_pod_request_delta_via_router": {
+    "experimental-small-vllm-decode-7fb8546b89-s5rbv": 5.0,
+    "experimental-small-vllm-decode-7fb8546b89-v2kg2": 3.0
+  },
+  "epp_metrics_before": {
+    "ready_endpoints": 2.0,
+    "request_total": 0.0,
+    "request_error_total": 0.0,
+    "scheduler_attempts_success": 0.0,
+    "render_success_total": 0.0,
+    "render_failures_total": 0.0,
+    "kv_active_subscribers": 0.0,
+    "kv_messages_received_total": 0.0,
+    "kv_index_admissions_total": 0.0,
+    "kv_index_lookup_requests_total": 0.0,
+    "kv_index_lookup_hits_total": 0.0,
+    "prefix_predicted_cached_tokens_sum": 0.0,
+    "prefix_prompt_tokens_sum": 0.0,
+    "flow_control_pool_saturation": 0.0,
+    "flow_control_queue_size": 0.0,
+    "flow_control_pri_100_count": 0.0,
+    "flow_control_pri_0_count": 0.0,
+    "flow_control_pri_neg10_count": 0.0,
+    "flow_control_rejected_capacity": 0.0,
+    "raw_series_count": 554
+  },
+  "epp_metrics_after_routing": {
+    "ready_endpoints": 2.0,
+    "request_total": 8.0,
+    "request_error_total": 0.0,
+    "scheduler_attempts_success": 8.0,
+    "render_success_total": 0.0,
+    "render_failures_total": 0.0,
+    "kv_active_subscribers": 0.0,
+    "kv_messages_received_total": 0.0,
+    "kv_index_admissions_total": 0.0,
+    "kv_index_lookup_requests_total": 0.0,
+    "kv_index_lookup_hits_total": 0.0,
+    "prefix_predicted_cached_tokens_sum": 0.0,
+    "prefix_prompt_tokens_sum": 168.0,
+    "flow_control_pool_saturation": 0.0,
+    "flow_control_queue_size": 0.0,
+    "flow_control_pri_100_count": 0.0,
+    "flow_control_pri_0_count": 0.0,
+    "flow_control_pri_neg10_count": 0.0,
+    "flow_control_rejected_capacity": 0.0,
+    "raw_series_count": 1121
+  },
+  "router_requests_summary": {
+    "count": 8,
+    "success_count": 8,
+    "ttft_p50_seconds": 0.744,
+    "ttft_p95_seconds": 0.7882
+  },
+  "basic_k8s_service_comparison": {
+    "service_name": "experimental-small-vllm-vllm-basic-service",
+    "count": 4,
+    "success_count": 4,
+    "ttft_p50_seconds": 0.5952
+  },
+  "endpoint_removal_failover_test": {
+    "removed_pod": "experimental-small-vllm-decode-7fb8546b89-s5rbv",
+    "ready_endpoints_during_removal": 1.0,
+    "failover_requests_sent": 4,
+    "failover_requests_succeeded": 4,
+    "ready_endpoints_after_restore": 2.0
+  }
+}

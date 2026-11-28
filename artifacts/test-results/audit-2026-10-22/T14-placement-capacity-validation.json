@@ -1,0 +1,57 @@
+{
+  "test_id": "T14",
+  "test_name": "Node Placement, CPU Capacity Math & HPA Validation",
+  "timestamp": "2026-10-22T22:02:35Z",
+  "profile": "experimental-small",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "status": "PASS",
+  "execution_status": "PASS",
+  "capability_status": "PASS",
+  "pod_autoscaling_hpa_status": "PASS",
+  "acceptance_criteria": [
+    {
+      "criterion": "c3_inference_node_has_capacity_for_3_replicas_max",
+      "passed": true
+    },
+    {
+      "criterion": "fourth_replica_correctly_proven_exceeds_single_node_allocatable",
+      "passed": true
+    },
+    {
+      "criterion": "optional_cpu_hpa_validates_and_targets_deployment",
+      "passed": true
+    }
+  ],
+  "per_node_cpu_accounting_at_2_replicas": {
+    "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4": {
+      "instance_type": "c3-standard-22",
+      "role": "cpu-inference",
+      "capacity_cpu_m": 22000,
+      "allocatable_cpu_m": 21875,
+      "requested_cpu_m": 12740,
+      "pods_count": 21,
+      "free_allocatable_cpu_m": 9135,
+      "max_additional_6vcpu_replicas_on_node": 1
+    },
+    "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf": {
+      "instance_type": "e2-standard-4",
+      "role": "system",
+      "capacity_cpu_m": 4000,
+      "allocatable_cpu_m": 3920,
+      "requested_cpu_m": 1423,
+      "pods_count": 11,
+      "free_allocatable_cpu_m": 2497,
+      "max_additional_6vcpu_replicas_on_node": 0
+    }
+  },
+  "hpa_validation": {
+    "manifest": "deploy/model-server/overlays/experimental-small/hpa-optional.yaml",
+    "min_replicas": 2,
+    "max_replicas": 3,
+    "current_replicas": null
+  },
+  "kubectl_top_nodes": [
+    "gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4   205m   0%    20256Mi   24%   ",
+    "gke-llm-d-cpu-lab-system-pool-474f1281-ghxf          176m   4%    1168Mi    8%"
+  ]
+}

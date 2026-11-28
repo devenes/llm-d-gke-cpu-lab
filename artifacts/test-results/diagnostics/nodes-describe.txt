@@ -1,0 +1,286 @@
+Name:               gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=c3-standard-22
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+                    cloud.google.com/gke-cpu-scaling-level=22
+                    cloud.google.com/gke-logging-variant=DEFAULT
+                    cloud.google.com/gke-max-pods-per-node=110
+                    cloud.google.com/gke-memory-gb-scaling-level=90
+                    cloud.google.com/gke-netd-ready=true
+                    cloud.google.com/gke-nodepool=cpu-inference-pool
+                    cloud.google.com/gke-os-distribution=cos
+                    cloud.google.com/gke-provisioning=standard
+                    cloud.google.com/gke-stack-type=IPV4
+                    cloud.google.com/machine-family=c3
+                    cloud.google.com/private-node=false
+                    disk-type.gke.io/hyperdisk-balanced=true
+                    disk-type.gke.io/hyperdisk-balanced-high-availability=true
+                    disk-type.gke.io/hyperdisk-ml=true
+                    disk-type.gke.io/hyperdisk-throughput=true
+                    disk-type.gke.io/pd-balanced=true
+                    disk-type.gke.io/pd-extreme=true
+                    disk-type.gke.io/pd-ssd=true
+                    failure-domain.beta.kubernetes.io/region=us-west4
+                    failure-domain.beta.kubernetes.io/zone=us-west4-a
+                    iam.gke.io/gke-metadata-server-enabled=true
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+                    kubernetes.io/os=linux
+                    llm-d.ai/accelerator-type=cpu-only
+                    llm-d.ai/cpu-family=intel-sapphire-rapids
+                    llm-d.ai/deployment-tier=experimental-small
+                    llm-d.ai/node-role=inference
+                    node.kubernetes.io/instance-type=c3-standard-22
+                    role=cpu-inference
+                    topology.gke.io/zone=us-west4-a
+                    topology.kubernetes.io/region=us-west4
+                    topology.kubernetes.io/zone=us-west4-a
+Annotations:        container.googleapis.com/instance_id: 754565610212939987
+                    csi.volume.kubernetes.io/nodeid:
+                      {"filestore.csi.storage.gke.io":"gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4","pd.csi.storage.gke.io":"projects/your-gcp-project-id/zon...
+                    node.alpha.kubernetes.io/ttl: 0
+                    node.gke.io/last-applied-node-labels:
+                      addon.gke.io/node-local-dns-ds-ready=true,cloud.google.com/gke-boot-disk=pd-balanced,cloud.google.com/gke-container-runtime=containerd,clo...
+                    node.gke.io/last-applied-node-taints: 
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Thu, 22 Oct 2026 22:39:04 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+  AcquireTime:     <unset>
+  RenewTime:       Thu, 22 Oct 2026 23:38:53 +0300
+Conditions:
+  Type                                              Status  LastHeartbeatTime                 LastTransitionTime                Reason                                                       Message
+  ----                                              ------  -----------------                 ------------------                ------                                                       -------
+  NetworkUnavailable                                False   Thu, 22 Oct 2026 22:39:07 +0300   Thu, 22 Oct 2026 22:39:07 +0300   RouteCreated                                                 NodeController create implicit route
+  DeprecatedUsingV1Alpha2Cri                        False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DeprecatedUsingV1Alpha2CriNotDetected                        No deprecation risk: did not use v1alpha2 CRI
+  StoragePressureRootFileSystem                     False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   StoragePressureRootFileSystemNotDetected                     Root filesystem has no storage pressure
+  FrequentKubeletRestart                            False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   NoFrequentKubeletRestart                                     kubelet is functioning properly
+  FrequentUnregisterNetDevice                       False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   NoFrequentUnregisterNetDevice                                node is functioning properly
+  DeprecatedOtherContainerdFeatures                 False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DeprecatedOtherContainerdFeaturesNotDetected                 No deprecation risk: did not find any deprecations other than 3 configs fields (auths/configs/mirrors), pulling schema v1 images and using v1alpha2 CRI.
+  DPv2MigrationUnsupportedCNI                       False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DPv2MigrationUnsupportedCNINotDetected                       No unsupported CNI detected for DPv2 migration
+  DeprecatedMirrorsFieldInContainerdConfiguration   False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DeprecatedMirrorsFieldInContainerdConfigurationNotDetected   No deprecation risk: did not find any deprecated 'mirrors' field in containerd's config
+  DeprecatedConfigsFieldInContainerdConfiguration   False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DeprecatedConfigsFieldInContainerdConfigurationNotDetected   No deprecation risk: did not find any deprecated 'configs' field in containerd's config
+  KernelDeadlock                                    False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   KernelHasNoDeadlock                                          kernel has no deadlock
+  CorruptDockerOverlay2                             False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   NoCorruptDockerOverlay2                                      docker overlay2 is functioning properly
+  FrequentDockerRestart                             False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   NoFrequentDockerRestart                                      docker is functioning properly
+  CperHardwareErrorFatal                            False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   CperHardwareHasNoFatalError                                  UEFI CPER has no fatal error
+  XfsShutdown                                       False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   XfsHasNotShutDown                                            XFS has not shutdown
+  FrequentContainerdRestart                         False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   NoFrequentContainerdRestart                                  containerd is functioning properly
+  ResourceExhausted                                 False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   ResourcesOK                                                  System resources are within normal range.
+  ReadOnlyRootFileSystem                            False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   ReadOnlyRootFileSystemNotDetected                            Root filesystem is not read only
+  DeprecatedPullingSchemaV1Image                    False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DeprecatedPullingSchemaV1ImageDetected                       No deprecation risk: did not pull any schema v1 images
+  DeprecatedAuthsFieldInContainerdConfiguration     False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   DeprecatedAuthsFieldInContainerdConfigurationNotDetected     No deprecation risk: did not find any deprecated 'auths' field in containerd's config
+  Swap                                              False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   SwapNotDetected                                              Swap is not active
+  SysctlChanged                                     False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   SysctlNotChanged                                             Default sysctls are in effect, no unexpected sysctl changes
+  UnsupportedEBPFPrograms                           False   Thu, 22 Oct 2026 23:34:10 +0300   Thu, 22 Oct 2026 22:39:04 +0300   UnsupportedEBPFProgramsNotDetected                           No unsupported EBPF programs detected
+  MemoryPressure                                    False   Thu, 22 Oct 2026 23:36:37 +0300   Thu, 22 Oct 2026 22:39:04 +0300   KubeletHasSufficientMemory                                   kubelet has sufficient memory available
+  DiskPressure                                      False   Thu, 22 Oct 2026 23:36:37 +0300   Thu, 22 Oct 2026 22:39:04 +0300   KubeletHasNoDiskPressure                                     kubelet has no disk pressure
+  PIDPressure                                       False   Thu, 22 Oct 2026 23:36:37 +0300   Thu, 22 Oct 2026 22:39:04 +0300   KubeletHasSufficientPID                                      kubelet has sufficient PID available
+  Ready                                             True    Thu, 22 Oct 2026 23:36:37 +0300   Thu, 22 Oct 2026 22:39:08 +0300   KubeletReady                                                 kubelet is posting ready status
+Addresses:
+  InternalIP:  10.10.0.5
+  ExternalIP:  34.16.233.234
+  Hostname:    gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+Capacity:
+  cpu:                22
+  ephemeral-storage:  98831908Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             90619216Ki
+  pods:               110
+Allocatable:
+  cpu:                21875m
+  ephemeral-storage:  47060071478
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             83301712Ki
+  pods:               110
+System Info:
+  Machine ID:                 1cf11fd557d654eda730e67609d0846b
+  System UUID:                1cf11fd5-57d6-54ed-a730-e67609d0846b
+  Boot ID:                    3bd22822-3c96-4f3f-9f58-0e306a8cbb19
+  Kernel Version:             6.12.105+
+  OS Image:                   Container-Optimized OS from Google
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.2.7
+  Kubelet Version:            v1.36.4-gke.1495002
+PodCIDR:                      10.20.1.0/24
+PodCIDRs:                     10.20.1.0/24
+ProviderID:                   gce://your-gcp-project-id/us-west4-a/gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4
+Non-terminated Pods:          (21 in total)
+  Namespace                   Name                                                             CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                             ------------  ----------  ---------------  -------------  ---
+  gmp-system                  collector-8492k                                                  5m (0%)       0 (0%)      36M (0%)         3032M (3%)     59m
+  gmp-system                  gmp-operator-5745d5c4c8-cdmfv                                    1m (0%)       0 (0%)      16M (0%)         2G (2%)        62m
+  kube-system                 event-exporter-gke-f8df58759-5lg5v                               3m (0%)       0 (0%)      100Mi (0%)       0 (0%)         62m
+  kube-system                 filestore-lock-release-controller-9445689f6-km222                10m (0%)      2 (9%)      40Mi (0%)        865Mi (1%)     62m
+  kube-system                 filestore-node-wrwdf                                             25m (0%)      1 (4%)      160Mi (0%)       65Mi (0%)      59m
+  kube-system                 fluentbit-gke-mlnxl                                              105m (0%)     1 (4%)      230Mi (0%)       465Mi (0%)     59m
+  kube-system                 gke-metadata-server-dhsbv                                        100m (0%)     0 (0%)      100Mi (0%)       200Mi (0%)     59m
+  kube-system                 gke-metrics-agent-xgrhl                                          21m (0%)      1 (4%)      145Mi (0%)       180Mi (0%)     59m
+  kube-system                 konnectivity-agent-65bf6887cc-vx589                              15m (0%)      1 (4%)      60Mi (0%)        155Mi (0%)     62m
+  kube-system                 konnectivity-agent-autoscaler-9fd7f9b67-5csmh                    10m (0%)      0 (0%)      10M (0%)         0 (0%)         62m
+  kube-system                 kube-dns-6bfc68b7b9-87qj6                                        110m (0%)     1 (4%)      115Mi (0%)       255Mi (0%)     59m
+  kube-system                 kube-dns-6bfc68b7b9-hl4dx                                        110m (0%)     1 (4%)      115Mi (0%)       255Mi (0%)     62m
+  kube-system                 kube-dns-autoscaler-f5ffc77b6-9w2dj                              20m (0%)      0 (0%)      10Mi (0%)        0 (0%)         62m
+  kube-system                 kube-proxy-gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4    100m (0%)     0 (0%)      0 (0%)           0 (0%)         59m
+  kube-system                 l7-default-backend-5bff494b5-wfc8m                               10m (0%)      0 (0%)      20Mi (0%)        0 (0%)         62m
+  kube-system                 metrics-server-v1.36.0-f9f76c5c-n67v5                            43m (0%)      43m (0%)    55Mi (0%)        55Mi (0%)      62m
+  kube-system                 netd-9nlzw                                                       8m (0%)       1 (4%)      65Mi (0%)        65Mi (0%)      59m
+  kube-system                 node-local-dns-55l5f                                             30m (0%)      1 (4%)      50Mi (0%)        65Mi (0%)      59m
+  kube-system                 pdcsi-node-ktrsf                                                 15m (0%)      1 (4%)      50Mi (0%)        530Mi (0%)     59m
+  llm-d-cpu-lab               experimental-small-vllm-decode-5f848d95f7-87nlp                  6 (27%)       8 (36%)     12Gi (15%)       16Gi (20%)     12m
+  llm-d-cpu-lab               experimental-small-vllm-decode-5f848d95f7-vc7ns                  6 (27%)       8 (36%)     12Gi (15%)       16Gi (20%)     10m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests           Limits
+  --------           --------           ------
+  cpu                12741m (58%)       27043m (123%)
+  memory             27210681216 (31%)  42699995648 (50%)
+  ephemeral-storage  0 (0%)             0 (0%)
+  hugepages-1Gi      0 (0%)             0 (0%)
+  hugepages-2Mi      0 (0%)             0 (0%)
+
+
+Name:               gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=e2-standard-4
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+                    cloud.google.com/gke-cpu-scaling-level=4
+                    cloud.google.com/gke-logging-variant=DEFAULT
+                    cloud.google.com/gke-max-pods-per-node=110
+                    cloud.google.com/gke-memory-gb-scaling-level=16
+                    cloud.google.com/gke-netd-ready=true
+                    cloud.google.com/gke-nodepool=system-pool
+                    cloud.google.com/gke-os-distribution=cos
+                    cloud.google.com/gke-provisioning=standard
+                    cloud.google.com/gke-stack-type=IPV4
+                    cloud.google.com/machine-family=e2
+                    cloud.google.com/private-node=false
+                    disk-type.gke.io/pd-balanced=true
+                    disk-type.gke.io/pd-extreme=true
+                    disk-type.gke.io/pd-ssd=true
+                    disk-type.gke.io/pd-standard=true
+                    failure-domain.beta.kubernetes.io/region=us-west4
+                    failure-domain.beta.kubernetes.io/zone=us-west4-a
+                    iam.gke.io/gke-metadata-server-enabled=true
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+                    kubernetes.io/os=linux
+                    llm-d.ai/accelerator-type=cpu-only
+                    llm-d.ai/deployment-tier=experimental-small
+                    llm-d.ai/node-role=system
+                    node.kubernetes.io/instance-type=e2-standard-4
+                    role=system
+                    topology.gke.io/zone=us-west4-a
+                    topology.kubernetes.io/region=us-west4
+                    topology.kubernetes.io/zone=us-west4-a
+Annotations:        container.googleapis.com/instance_id: 740524026387486931
+                    csi.volume.kubernetes.io/nodeid:
+                      {"filestore.csi.storage.gke.io":"gke-llm-d-cpu-lab-system-pool-474f1281-ghxf","pd.csi.storage.gke.io":"projects/your-gcp-project-id/zones/us-w...
+                    node.alpha.kubernetes.io/ttl: 0
+                    node.gke.io/last-applied-node-labels:
+                      addon.gke.io/node-local-dns-ds-ready=true,cloud.google.com/gke-boot-disk=pd-balanced,cloud.google.com/gke-container-runtime=containerd,clo...
+                    node.gke.io/last-applied-node-taints: 
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Thu, 22 Oct 2026 22:39:13 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+  AcquireTime:     <unset>
+  RenewTime:       Thu, 22 Oct 2026 23:38:57 +0300
+Conditions:
+  Type                                              Status  LastHeartbeatTime                 LastTransitionTime                Reason                                                       Message
+  ----                                              ------  -----------------                 ------------------                ------                                                       -------
+  StoragePressureRootFileSystem                     False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   StoragePressureRootFileSystemNotDetected                     Root filesystem has no storage pressure
+  DeprecatedOtherContainerdFeatures                 False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DeprecatedOtherContainerdFeaturesNotDetected                 No deprecation risk: did not find any deprecations other than 3 configs fields (auths/configs/mirrors), pulling schema v1 images and using v1alpha2 CRI.
+  DeprecatedPullingSchemaV1Image                    False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DeprecatedPullingSchemaV1ImageDetected                       No deprecation risk: did not pull any schema v1 images
+  KernelDeadlock                                    False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   KernelHasNoDeadlock                                          kernel has no deadlock
+  FrequentKubeletRestart                            False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   NoFrequentKubeletRestart                                     kubelet is functioning properly
+  FrequentDockerRestart                             False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   NoFrequentDockerRestart                                      docker is functioning properly
+  DPv2MigrationUnsupportedCNI                       False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DPv2MigrationUnsupportedCNINotDetected                       No unsupported CNI detected for DPv2 migration
+  UnsupportedEBPFPrograms                           False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   UnsupportedEBPFProgramsNotDetected                           No unsupported EBPF programs detected
+  DeprecatedAuthsFieldInContainerdConfiguration     False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DeprecatedAuthsFieldInContainerdConfigurationNotDetected     No deprecation risk: did not find any deprecated 'auths' field in containerd's config
+  DeprecatedConfigsFieldInContainerdConfiguration   False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DeprecatedConfigsFieldInContainerdConfigurationNotDetected   No deprecation risk: did not find any deprecated 'configs' field in containerd's config
+  CorruptDockerOverlay2                             False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   NoCorruptDockerOverlay2                                      docker overlay2 is functioning properly
+  SysctlChanged                                     False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   SysctlNotChanged                                             Default sysctls are in effect, no unexpected sysctl changes
+  FrequentContainerdRestart                         False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   NoFrequentContainerdRestart                                  containerd is functioning properly
+  DeprecatedMirrorsFieldInContainerdConfiguration   False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DeprecatedMirrorsFieldInContainerdConfigurationNotDetected   No deprecation risk: did not find any deprecated 'mirrors' field in containerd's config
+  ResourceExhausted                                 False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   ResourcesOK                                                  System resources are within normal range.
+  Swap                                              False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   SwapNotDetected                                              Swap is not active
+  XfsShutdown                                       False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   XfsHasNotShutDown                                            XFS has not shutdown
+  ReadOnlyRootFileSystem                            False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   ReadOnlyRootFileSystemNotDetected                            Root filesystem is not read only
+  DeprecatedUsingV1Alpha2Cri                        False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   DeprecatedUsingV1Alpha2CriNotDetected                        No deprecation risk: did not use v1alpha2 CRI
+  CperHardwareErrorFatal                            False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   CperHardwareHasNoFatalError                                  UEFI CPER has no fatal error
+  FrequentUnregisterNetDevice                       False   Thu, 22 Oct 2026 23:34:20 +0300   Thu, 22 Oct 2026 22:39:14 +0300   NoFrequentUnregisterNetDevice                                node is functioning properly
+  NetworkUnavailable                                False   Thu, 22 Oct 2026 22:39:14 +0300   Thu, 22 Oct 2026 22:39:14 +0300   RouteCreated                                                 NodeController create implicit route
+  MemoryPressure                                    False   Thu, 22 Oct 2026 23:38:38 +0300   Thu, 22 Oct 2026 22:39:13 +0300   KubeletHasSufficientMemory                                   kubelet has sufficient memory available
+  DiskPressure                                      False   Thu, 22 Oct 2026 23:38:38 +0300   Thu, 22 Oct 2026 22:39:13 +0300   KubeletHasNoDiskPressure                                     kubelet has no disk pressure
+  PIDPressure                                       False   Thu, 22 Oct 2026 23:38:38 +0300   Thu, 22 Oct 2026 22:39:13 +0300   KubeletHasSufficientPID                                      kubelet has sufficient PID available
+  Ready                                             True    Thu, 22 Oct 2026 23:38:38 +0300   Thu, 22 Oct 2026 22:39:18 +0300   KubeletReady                                                 kubelet is posting ready status
+Addresses:
+  InternalIP:  10.10.0.4
+  ExternalIP:  34.125.254.232
+  Hostname:    gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+Capacity:
+  cpu:                4
+  ephemeral-storage:  47227284Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16379980Ki
+  pods:               110
+Allocatable:
+  cpu:                3920m
+  ephemeral-storage:  18828602911
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             13591628Ki
+  pods:               110
+System Info:
+  Machine ID:                 1ee558ed8df9827bd30e13688b4921e7
+  System UUID:                1ee558ed-8df9-827b-d30e-13688b4921e7
+  Boot ID:                    70433083-af22-430a-9a5b-0bf5418ceab2
+  Kernel Version:             6.12.105+
+  OS Image:                   Container-Optimized OS from Google
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.2.7
+  Kubelet Version:            v1.36.4-gke.1495002
+PodCIDR:                      10.20.0.0/24
+PodCIDRs:                     10.20.0.0/24
+ProviderID:                   gce://your-gcp-project-id/us-west4-a/gke-llm-d-cpu-lab-system-pool-474f1281-ghxf
+Non-terminated Pods:          (11 in total)
+  Namespace                   Name                                                      CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                      ------------  ----------  ---------------  -------------  ---
+  gmp-system                  collector-xc5zr                                           5m (0%)       0 (0%)      36M (0%)         3032M (21%)    59m
+  kube-system                 filestore-node-zvxfz                                      25m (0%)      1 (25%)     160Mi (1%)       65Mi (0%)      59m
+  kube-system                 fluentbit-gke-5m2kb                                       105m (2%)     1 (25%)     230Mi (1%)       465Mi (3%)     59m
+  kube-system                 gke-metadata-server-tcks9                                 100m (2%)     0 (0%)      100Mi (0%)       200Mi (1%)     59m
+  kube-system                 gke-metrics-agent-f4rl6                                   21m (0%)      1 (25%)     145Mi (1%)       180Mi (1%)     59m
+  kube-system                 konnectivity-agent-65bf6887cc-2m7wm                       15m (0%)      1 (25%)     60Mi (0%)        155Mi (1%)     59m
+  kube-system                 kube-proxy-gke-llm-d-cpu-lab-system-pool-474f1281-ghxf    100m (2%)     0 (0%)      0 (0%)           0 (0%)         59m
+  kube-system                 netd-jz2kq                                                8m (0%)       1 (25%)     65Mi (0%)        65Mi (0%)      59m
+  kube-system                 node-local-dns-h4tjp                                      30m (0%)      1 (25%)     50Mi (0%)        65Mi (0%)      59m
+  kube-system                 pdcsi-node-5l952                                          15m (0%)      1 (25%)     50Mi (0%)        530Mi (3%)     59m
+  llm-d-cpu-lab               llm-d-router-epp-d954c8d4b-d92vs                          1 (25%)       4 (102%)    2Gi (15%)        8Gi (61%)      26m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests          Limits
+  --------           --------          ------
+  cpu                1424m (36%)       11 (280%)
+  memory             3085259008 (22%)  13430728192 (96%)
+  ephemeral-storage  0 (0%)            0 (0%)
+  hugepages-1Gi      0 (0%)            0 (0%)
+  hugepages-2Mi      0 (0%)            0 (0%)

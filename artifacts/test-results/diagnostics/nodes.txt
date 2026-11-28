@@ -1,0 +1,3 @@
+NAME                                                 STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-llm-d-cpu-lab-cpu-inference-pool-b8d9470b-ghm4   Ready    <none>   59m   v1.36.4-gke.1495002   10.10.0.5     34.16.233.234    Container-Optimized OS from Google   6.12.105+ (amd64)   containerd://2.2.7
+gke-llm-d-cpu-lab-system-pool-474f1281-ghxf          Ready    <none>   59m   v1.36.4-gke.1495002   10.10.0.4     34.125.254.232   Container-Optimized OS from Google   6.12.105+ (amd64)   containerd://2.2.7
